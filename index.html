@@ -140,6 +140,83 @@ select[multiple],select[size]:not([size="1"]){
   .session-panel select{max-width:100%;width:100%}
 }
 
+
+/* v0.3.3: refined border system across the interface */
+:root{
+  --edge:#2b4058;
+  --edge-soft:#22354b;
+  --edge-highlight:#496783;
+  --edge-accent:#5a9bc5;
+}
+.card,.auth-screen{
+  border:1px solid var(--edge);
+  border-radius:17px;
+  background:linear-gradient(155deg,#17263b 0%,#111c2d 100%);
+  box-shadow:0 10px 28px #02091435,inset 0 1px 0 #d9edff0b;
+  position:relative;
+}
+.card:focus-within{border-color:#3c5a76}
+.form .field input,.form .field textarea,.form .field select{
+  border-color:#344b64;
+}
+input,textarea,select{
+  border-width:1px;
+  border-style:solid;
+  border-color:#344b64;
+  box-shadow:inset 0 1px 0 #e5f2ff0a,0 2px 7px #02091425;
+}
+input:hover,textarea:hover,select:hover{
+  border-color:#58748f;
+  box-shadow:inset 0 1px 0 #e5f2ff0c,0 3px 9px #02091430;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:#79bce5;
+  box-shadow:0 0 0 3px #58aee926,inset 0 1px 0 #e5f2ff0c,0 3px 10px #02091430;
+}
+button,.button{
+  border:1px solid #3a5068;
+  border-radius:10px;
+  box-shadow:inset 0 1px 0 #ffffff0a,0 2px 6px #02091420;
+}
+button:hover:not(:disabled),.button:hover{
+  border-color:#58738e;
+  box-shadow:inset 0 1px 0 #ffffff10,0 4px 11px #02091435;
+}
+button.primary{
+  border-color:#79dfc2;
+  box-shadow:inset 0 1px 0 #ffffff55,0 4px 13px #45c49b25;
+}
+button.danger{border-color:#80505b}
+.tabs{
+  border-color:#30465e;
+  box-shadow:inset 0 1px 0 #ffffff0b,0 9px 24px #02091430;
+}
+.tabs button{border:1px solid transparent;box-shadow:none}
+.tabs button.active{
+  border-color:#527b9c;
+  box-shadow:inset 0 1px 0 #ffffff18,0 3px 12px #02091440;
+}
+.live,.map,.auth-screen .demo-accounts{
+  border:1px solid #315b57;
+  box-shadow:inset 0 1px 0 #ffffff08,0 4px 12px #02091420;
+}
+.map{border-style:dashed;border-color:#49627b}
+table th{border-bottom:1px solid #3b5067}
+table td{border-bottom:1px solid #263b52}
+table tbody tr:hover{background:#ffffff05}
+dialog{
+  border:1px solid #49627b;
+  border-radius:16px;
+  box-shadow:0 22px 65px #00000080,inset 0 1px 0 #ffffff0c;
+}
+dialog::backdrop{background:#050b14b8;backdrop-filter:blur(3px)}
+hr{border:0;border-top:1px solid var(--edge-soft)}
+:focus-visible{outline:2px solid #79bce5;outline-offset:2px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+@media(prefers-reduced-motion:reduce){
+  .card,button,.button,input,textarea,select{transition:none}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen"><div class="brand" style="margin-bottom:20px"><img class="brand-mark" src="./logo.svg" alt="" width="54" height="54"><div class="brand-copy"><h1>ZA Reports</h1><p>Fleet workspace demonstration</p></div></div><h2>Sign in</h2><p class="hint">Use one of the demonstration accounts below. Each account opens its own role and permitted fleet workspace.</p><form id="loginForm"><div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" required></div><div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div><button class="primary" type="submit" style="width:100%;margin-top:8px">Sign in</button><p id="loginError" class="hint" role="alert"></p></form><div class="demo-accounts"><strong>Demo accounts</strong><br>Admin: <code>admin</code> / <code>Admin123!</code><br>Fleet Manager: <code>manager</code> / <code>Manager123!</code><br>Driver: <code>driver</code> / <code>Driver123!</code><br><br>Demonstration only. Credentials and permissions are stored in this browser and are not secure production authentication.</div></section>
@@ -258,7 +335,7 @@ select[multiple],select[size]:not([size="1"]){
 <article class="card"><h2>Customer invoicing &amp; payments</h2><form id="invoiceForm" class="form"><div class="field"><label>Invoice number</label><input id="invoiceNumber" required maxlength="50"></div><div class="field"><label>Customer</label><select id="invoiceCustomer" required><option value="">Select customer</option></select></div><div class="field"><label>Invoice date</label><input id="invoiceDate" type="date" required></div><div class="field"><label>Due date</label><input id="invoiceDue" type="date"></div><div class="field"><label>Description</label><input id="invoiceDescription" required maxlength="180"></div><div class="field"><label>Amount (R)</label><input id="invoiceAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>Paid (R)</label><input id="invoicePaid" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Status</label><select id="invoiceStatus"><option>Draft</option><option>Sent</option><option>Part-paid</option><option>Paid</option><option>Overdue</option></select></div><div class="field full"><button class="primary">Save invoice</button></div></form><div id="invoiceTable" class="table"></div></article>
 <article class="card"><h2>Monthly maintenance &amp; operating cost trends</h2><div id="costTrendTable" class="table"></div></article>
 <article class="card"><div class="row"><h2>Fleet profitability snapshot</h2><button type="button" id="growthCsv">Export planning data CSV</button></div><p class="hint">Indicative view from invoices, fuel, maintenance and operating expenses recorded in this workspace. Excludes VAT treatment, depreciation, payroll, finance costs and unrecorded expenses. Not an accounting statement.</p><div class="grid"><div class="card"><div class="label">Invoice revenue</div><div class="metric" id="profitRevenue">R0.00</div></div><div class="card"><div class="label">Recorded fleet costs</div><div class="metric" id="profitCosts">R0.00</div></div><div class="card"><div class="label">Indicative contribution</div><div class="metric" id="profitContribution">R0.00</div></div><div class="card"><div class="label">Unpaid balance</div><div class="metric" id="profitUnpaid">R0.00</div></div></div></article>
-</section></main><footer>ZA Reports v0.3.2 · Offline-first record keeping. Export backups regularly. Data is not synced between devices.</footer><div id="toast" class="toast hidden"></div><dialog id="podImageDialog" style="max-width:min(900px,94vw);width:100%;max-height:85vh;background:#142136;color:#edf3fb;border:1px solid #40536b;border-radius:14px;padding:18px"><div class="row"><h2>Proof-of-delivery images</h2><button type="button" id="closePodImages">Close</button></div><div id="podImageContent"></div></dialog>
+</section></main><footer>ZA Reports v0.3.3 · Offline-first record keeping. Export backups regularly. Data is not synced between devices.</footer><div id="toast" class="toast hidden"></div><dialog id="podImageDialog" style="max-width:min(900px,94vw);width:100%;max-height:85vh;background:#142136;color:#edf3fb;border:1px solid #40536b;border-radius:14px;padding:18px"><div class="row"><h2>Proof-of-delivery images</h2><button type="button" id="closePodImages">Close</button></div><div id="podImageContent"></div></dialog>
 <script>
 (()=>{
 'use strict';
