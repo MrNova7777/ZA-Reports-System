@@ -1,3 +1,9 @@
+## Version 0.3.7 analog and digital clock
+
+- Added a visible analog clock face with moving hour, minute and second hands above the dashboard date.
+- Kept the adjacent digital time in 24-hour `HH:MM:SS` format; both clocks use the device's local time and update every second.
+- Service-worker cache updated to `za-reports-v26`.
+
 ## Version 0.3.6 live clock
 
 - Added a live local-time clock above the dashboard date, using a 24-hour `HH:MM:SS` display.
