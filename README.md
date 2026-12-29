@@ -1,3 +1,16 @@
+## Version 0.3.14 workspace and tab reorganisation
+
+- Dashboard is now an overview and quick-navigation landing page, not a second place to enter trips, fuel or browse trip history.
+- Trips now contains the GPS trip tracker, manual trip entry, GPS route capture and the single trip history list.
+- Fuel now contains the South African fuel-price demo panel, quick fuel entry, fuel history and fuel-efficiency reporting.
+- Fleet combines driver/vehicle registration and imports with inspections, maintenance, documents, tyres, operating expenses, incidents, dispatch/deliveries and spare-parts inventory. Driver demo users retain the previous restriction on the driver/vehicle registry.
+- Planning contains route estimates and fleet scheduling/bookings.
+- Customers & Finance contains the customer directory, contact history, invoicing/payments and profitability snapshot.
+- Reports contains period-based trip/fuel reporting and monthly operating-cost trends.
+- Removed the duplicate dashboard recent-trip table so trip history has one home.
+- Removed the duplicate legacy `saveDeliveryImages` declaration. Delivery images now use the same before/after-aware save path rather than being overwritten by an older unlabelled helper.
+- Updated service-worker cache to `za-reports-v33`.
+
 ## Version 0.3.13 Planning & Finance vertical layout
 
 - Changed every Planning & Finance panel, nested section, summary grid and form to a single full-width column at all screen sizes.
