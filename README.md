@@ -2,7 +2,14 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.2.8 features
+## Version 0.2.9 features
+
+### Trip breakdown reporting
+- Manual and GPS trips can record whether a breakdown occurred.
+- Capture breakdown location, start time, return-to-road time, problem and assistance/repair action.
+- Downtime is calculated from the recorded start/end timestamps; an empty end time remains an open/ongoing breakdown.
+- Report-period breakdown register and trip CSV fields include downtime and response details.
+- This is a trip log, not an emergency response or roadside assistance service.
 
 ### Planning, customers and finance
 - Customer directory with contact details and a dated contact-history / follow-up log.
