@@ -2,7 +2,7 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.2.5 features
+## Version 0.2.6 features
 
 ### Planning, customers and finance
 - Customer directory with contact details.
@@ -19,7 +19,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 ## Version 0.2.5 features
 
 ### Bulk driver and vehicle lists
-- Downloadable CSV templates for driver and vehicle lists, editable in spreadsheet software.
+- Downloadable CSV templates and exports of current driver and vehicle lists for spreadsheet-based bulk editing. Re-import updates existing drivers by ID/name and vehicles by registration, while adding new rows.
 - Import multiple drivers (name, driver ID, phone) and vehicles (registration, make, model, optional default driver) in one operation.
 - Duplicate/blank rows are skipped; vehicle default drivers are matched against existing driver names or IDs. Unmatched names are reported and the vehicle is still imported without a default driver.
 - Existing single-record registration remains available. CSV import is a demo convenience and does not validate official fleet or identity records.
