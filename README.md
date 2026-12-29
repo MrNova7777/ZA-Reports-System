@@ -2,7 +2,7 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.2.1 features
+## Version 0.2.2 features
 
 ### Fleet and trip management
 - Driver register with employee IDs, contact numbers and active/inactive status.
@@ -34,7 +34,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 - Dispatch and delivery register with unique job / waybill reference, customer, driver, vehicle, collection and destination.
 - Load description, package quantity, weight, consignor, consignee, receiver contact and loading instructions.
 - Delivery status tracking, editable recipient and proof-of-delivery reference. Marking a job delivered prompts when no POD reference has been entered.
-- Import up to 3 JPG, PNG or WebP images per manual trip, GPS trip or delivery/POD record. Images are resized to a maximum 1600 px and compressed to no more than 1 MB each; original files are limited to 10 MB each, with a 10 MB total image-storage cap per workspace. Attachments are stored in IndexedDB, separate from normal fleet records, and included in JSON backups.
+- Import separate BEFORE and AFTER photo evidence for manual trips, GPS trips, vehicle inspections and deliveries. Use BEFORE photos to record existing damage or collection condition, then AFTER photos to show the condition after the trip, repair or delivery. Up to 3 images per stage and 6 per record. JPG, PNG and WebP are resized to 1600 px and compressed to no more than 1 MB each; original files are limited to 10 MB each, with a 10 MB total image-storage cap per workspace. Attachments are stored locally in IndexedDB and included in JSON backups with their BEFORE/AFTER labels.
 - Operating expense register for tolls, parking, cleaning, permits/admin, accommodation, allowances and other costs.
 - Incident and breakdown register with severity, location, description and follow-up action.
 
