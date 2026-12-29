@@ -2,7 +2,7 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.2.7 features
+## Version 0.2.8 features
 
 ### Planning, customers and finance
 - Customer directory with contact details and a dated contact-history / follow-up log.
@@ -16,6 +16,11 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 
 ### Fuel price source transparency
 - The fuel-price panel links to official DMPR and CEF sources. Placeholder rates remain explicitly labelled and are not live prices; automatic official feed integration is not yet connected. DMPR publishes monthly regulated price adjustments and CEF provides daily indicative data.
+
+### Trip odometer and pit-stop capture
+- Manual trip reports can record starting/ending odometer readings and multiple pit stops with location, arrival and departure times.
+- GPS trips capture starting odometer, require an ending odometer before closing, and allow pit stops to be logged during the active trip.
+- Trip reports and CSV exports include odometer start/end, odometer distance, and pit-stop locations/times. Existing records without these fields remain readable and show as not recorded.
 
 ## Version 0.2.5 features
 
