@@ -1,3 +1,10 @@
+## Version 0.3.9 unified button palette
+
+- Recoloured all standard action buttons to a restrained slate-glass finish.
+- Kept primary/save actions in a solid muted teal glass finish and danger actions in muted burgundy.
+- Replaced bright turquoise-blue active navigation styling with a calm slate-glass selected state.
+- Updated service-worker cache to za-reports-v28.
+
 ## Version 0.3.8 save button styling
 
 - Replaced the bright multi-colour primary/save button gradient with a consistent solid teal-glass finish.
