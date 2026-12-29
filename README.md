@@ -1,3 +1,9 @@
+## Version 0.3.6 live clock
+
+- Added a live local-time clock above the dashboard date, using a 24-hour `HH:MM:SS` display.
+- Clock and date refresh automatically every second and use the device's local timezone.
+- Service-worker cache updated to `za-reports-v25`.
+
 ## Version 0.3.5 navigation motion
 
 - Added a smooth active-tab arrival effect with a subtle animated accent underline.
