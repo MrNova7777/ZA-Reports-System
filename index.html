@@ -1344,6 +1344,49 @@ header.app-header{
   #loginScreen .auth-brand h1 span{animation:none!important}
 }
 
+
+/* v0.3.28: travelling edge strobe, clean letter interiors */
+#loginScreen .auth-brand h1,
+#loginScreen .auth-brand h1 span{
+  color:#e8f2fb!important;
+  -webkit-text-fill-color:#e8f2fb!important;
+  -webkit-text-stroke:.65px rgba(143,218,246,.86);
+  background:none!important;
+  filter:none!important;
+}
+#loginScreen .auth-brand h1{
+  text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72);
+  animation:za-letter-strobe-blue 3.1s linear infinite!important;
+}
+#loginScreen .auth-brand h1 span{
+  text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72);
+  animation:za-letter-strobe-cyan 3.1s linear .45s infinite!important;
+}
+@keyframes za-letter-strobe-blue{
+  0%,100%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72),0 -2px 3px rgba(132,237,255,.95),0 0 8px rgba(0,187,255,.42)}
+  12.5%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72),1.5px -1.5px 3px rgba(132,237,255,.95),0 0 8px rgba(0,187,255,.42)}
+  25%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72),2px 0 3px rgba(132,237,255,.95),0 0 8px rgba(0,187,255,.42)}
+  37.5%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72),1.5px 1.5px 3px rgba(132,237,255,.95),0 0 8px rgba(0,187,255,.42)}
+  50%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72),0 2px 3px rgba(132,237,255,.95),0 0 8px rgba(0,187,255,.42)}
+  62.5%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72),-1.5px 1.5px 3px rgba(132,237,255,.95),0 0 8px rgba(0,187,255,.42)}
+  75%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72),-2px 0 3px rgba(132,237,255,.95),0 0 8px rgba(0,187,255,.42)}
+  87.5%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,248,255,.72),-1.5px -1.5px 3px rgba(132,237,255,.95),0 0 8px rgba(0,187,255,.42)}
+}
+@keyframes za-letter-strobe-cyan{
+  0%,100%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,255,249,.72),0 -2px 3px rgba(129,255,224,.98),0 0 8px rgba(0,241,197,.42)}
+  12.5%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,255,249,.72),1.5px -1.5px 3px rgba(129,255,224,.98),0 0 8px rgba(0,241,197,.42)}
+  25%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,255,249,.72),2px 0 3px rgba(129,255,224,.98),0 0 8px rgba(0,241,197,.42)}
+  37.5%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,255,249,.72),1.5px 1.5px 3px rgba(129,255,224,.98),0 0 8px rgba(0,241,197,.42)}
+  50%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,255,249,.72),0 2px 3px rgba(129,255,224,.98),0 0 8px rgba(0,241,197,.42)}
+  62.5%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,255,249,.72),-1.5px 1.5px 3px rgba(129,255,224,.98),0 0 8px rgba(0,241,197,.42)}
+  75%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,255,249,.72),-2px 0 3px rgba(129,255,224,.98),0 0 8px rgba(0,241,197,.42)}
+  87.5%{text-shadow:0 1px 1px rgba(4,15,27,.95),0 0 1px rgba(220,255,249,.72),-1.5px -1.5px 3px rgba(129,255,224,.98),0 0 8px rgba(0,241,197,.42)}
+}
+@media(prefers-reduced-motion:reduce){
+  #loginScreen .auth-brand h1,
+  #loginScreen .auth-brand h1 span{animation:none!important}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
