@@ -1,3 +1,12 @@
+## Version 0.3.16 compact professional header
+
+- Reduced the top header height, logo size, title size and excess padding.
+- Balanced brand identity, live clock/date and account/workspace controls in a single aligned header on desktop.
+- Reflowed account controls cleanly below the brand/clock row on smaller screens.
+- Moved backup/import actions into a compact utility toolbar and retained the local-save note without a separate tall clock block.
+- Tightened the spacing before the main navigation.
+- Updated service-worker cache to `za-reports-v35`.
+
 ## Version 0.3.15 dashboard function search
 
 - Added a dashboard search field to find app functions by their visible section names or related text.
