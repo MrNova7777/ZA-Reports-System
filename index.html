@@ -1387,6 +1387,100 @@ header.app-header{
   #loginScreen .auth-brand h1 span{animation:none!important}
 }
 
+
+/* v0.3.29: restore card extrusion without text transforms */
+#loginScreen.auth-screen{
+  transform:none!important;
+  transform-style:flat!important;
+  border:1px solid rgba(156,204,232,.68);
+  border-bottom:2px solid rgba(6,17,30,.98);
+  background:
+    linear-gradient(112deg,rgba(221,244,255,.10),transparent 19%,transparent 78%,rgba(106,174,219,.08)),
+    radial-gradient(ellipse at 18% 0%,rgba(144,205,239,.19),transparent 34%),
+    radial-gradient(ellipse at 100% 12%,rgba(87,174,233,.22),transparent 40%),
+    linear-gradient(145deg,#263f5b 0%,#192d46 43%,#101e32 100%);
+  box-shadow:
+    0 1px 0 rgba(231,247,255,.42),
+    0 3px 0 rgba(67,100,130,.95),
+    0 5px 0 rgba(37,61,87,.98),
+    0 7px 0 rgba(18,35,55,.98),
+    0 10px 0 rgba(5,14,27,.9),
+    0 25px 38px rgba(0,0,0,.54),
+    0 48px 70px -30px rgba(0,0,0,.78),
+    inset 0 2px 0 rgba(255,255,255,.22),
+    inset 1px 0 0 rgba(255,255,255,.10),
+    inset -1px 0 0 rgba(0,0,0,.22),
+    inset 0 -2px 0 rgba(0,0,0,.35);
+  animation:za-card-depth-breathe 7s ease-in-out 1s infinite!important;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease!important;
+  will-change:auto!important;
+}
+#loginScreen.auth-screen::after{
+  inset:1px 1px 3px;
+  border:1px solid rgba(205,231,248,.18);
+  border-bottom-color:rgba(0,0,0,.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.13),
+    inset 1px 0 0 rgba(255,255,255,.045),
+    inset -1px 0 0 rgba(0,0,0,.16),
+    inset 0 -2px 5px rgba(0,0,0,.15);
+}
+#loginScreen.auth-screen:hover{
+  transform:translateY(-5px)!important;
+  border-color:rgba(180,222,244,.85);
+  box-shadow:
+    0 1px 0 rgba(241,251,255,.55),
+    0 4px 0 rgba(76,117,151,.98),
+    0 7px 0 rgba(42,70,99,.98),
+    0 10px 0 rgba(16,32,51,.98),
+    0 13px 0 rgba(5,14,27,.92),
+    0 31px 46px rgba(0,0,0,.62),
+    0 56px 78px -28px rgba(0,0,0,.82),
+    inset 0 2px 0 rgba(255,255,255,.25),
+    inset 1px 0 0 rgba(255,255,255,.12),
+    inset -1px 0 0 rgba(0,0,0,.2),
+    inset 0 -2px 0 rgba(0,0,0,.38);
+  animation-play-state:paused!important;
+}
+@keyframes za-card-depth-breathe{
+  0%,100%{
+    box-shadow:
+      0 1px 0 rgba(231,247,255,.42),
+      0 3px 0 rgba(67,100,130,.95),
+      0 5px 0 rgba(37,61,87,.98),
+      0 7px 0 rgba(18,35,55,.98),
+      0 10px 0 rgba(5,14,27,.9),
+      0 25px 38px rgba(0,0,0,.54),
+      0 48px 70px -30px rgba(0,0,0,.78),
+      inset 0 2px 0 rgba(255,255,255,.22),
+      inset 1px 0 0 rgba(255,255,255,.10),
+      inset -1px 0 0 rgba(0,0,0,.22),
+      inset 0 -2px 0 rgba(0,0,0,.35);
+  }
+  50%{
+    box-shadow:
+      0 1px 0 rgba(241,251,255,.52),
+      0 3px 0 rgba(78,119,153,.98),
+      0 5px 0 rgba(43,72,101,.98),
+      0 7px 0 rgba(19,38,59,.98),
+      0 10px 0 rgba(5,14,27,.92),
+      0 29px 42px rgba(0,0,0,.58),
+      0 53px 75px -30px rgba(0,0,0,.82),
+      inset 0 2px 0 rgba(255,255,255,.25),
+      inset 1px 0 0 rgba(255,255,255,.12),
+      inset -1px 0 0 rgba(0,0,0,.22),
+      inset 0 -2px 0 rgba(0,0,0,.38);
+  }
+}
+@media(max-width:700px){
+  #loginScreen.auth-screen{transform:none!important}
+  #loginScreen.auth-screen:hover{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #loginScreen.auth-screen{animation:none!important;transition:none!important}
+  #loginScreen.auth-screen:hover{transform:none!important}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
