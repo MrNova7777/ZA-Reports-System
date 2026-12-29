@@ -1482,84 +1482,20 @@ header.app-header{
 }
 
 
-/* v0.3.30: restore true mouse-following card tilt and travelling outline strobes */
-#loginScreen.auth-screen{
-  --za-pointer-x:0deg;
-  --za-pointer-y:0deg;
-  transform:perspective(1100px) rotateX(var(--za-pointer-y)) rotateY(var(--za-pointer-x)) translateY(0)!important;
-  transform-style:preserve-3d!important;
-  transition:transform .16s ease-out,border-color .28s ease,box-shadow .28s ease!important;
-  will-change:transform;
-}
-#loginScreen.auth-screen:hover{
-  transform:perspective(1100px) rotateX(var(--za-pointer-y)) rotateY(var(--za-pointer-x)) translateY(-7px)!important;
-}
-#loginScreen.auth-screen > *{transform:translateZ(18px)!important}
-#loginScreen .auth-brand{transform:translateZ(30px)!important}
-#loginScreen .auth-brand .brand-mark{transform:translateZ(22px)!important}
-#loginScreen .auth-brand h1,
-#loginScreen .auth-brand h1 span{
-  color:#edf5fc!important;
-  -webkit-text-fill-color:#edf5fc!important;
-  -webkit-text-stroke:.7px rgba(153,222,248,.88);
-  text-shadow:0 1px 1px rgba(3,13,25,.95),0 0 1px rgba(221,248,255,.55)!important;
-  animation:none!important;
-  position:relative;
-}
-#loginScreen .auth-brand h1 span{
-  -webkit-text-stroke:.75px rgba(142,255,224,.9);
-}
-#loginScreen .auth-brand h1 .za-strobe-za,
-#loginScreen .auth-brand h1 .za-strobe-reports{
-  display:inline-block;
-  position:relative;
-  isolation:isolate;
-}
-#loginScreen .auth-brand h1 .za-strobe-za::after,
-#loginScreen .auth-brand h1 .za-strobe-reports::after{
-  content:attr(data-strobe);
-  position:absolute;
-  inset:0;
-  color:transparent;
-  -webkit-text-fill-color:transparent;
-  -webkit-text-stroke:1px rgba(116,236,255,.9);
-  pointer-events:none;
-  text-shadow:0 -2px 2px rgba(112,235,255,.0);
-  animation:za-outline-run 2.8s linear infinite;
-}
-#loginScreen .auth-brand h1 .za-strobe-reports::after{
-  -webkit-text-stroke:1px rgba(121,255,222,.9);
-  animation-delay:-1.15s;
-}
-@keyframes za-outline-run{
-  0%,100%{text-shadow:0 -3px 2px rgba(123,239,255,0),1px -2px 2px rgba(123,239,255,.12),0 0 2px rgba(123,239,255,.08)}
-  12.5%{text-shadow:2px -2px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
-  25%{text-shadow:3px 0 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
-  37.5%{text-shadow:2px 2px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
-  50%{text-shadow:0 3px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
-  62.5%{text-shadow:-2px 2px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
-  75%{text-shadow:-3px 0 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
-  87.5%{text-shadow:-2px -2px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
-}
-@media(max-width:700px){
-  #loginScreen.auth-screen,
-  #loginScreen.auth-screen:hover{transform:none!important;will-change:auto}
-  #loginScreen.auth-screen > *{transform:none!important}
-  #loginScreen .auth-brand{transform:none!important}
-  #loginScreen .auth-brand .brand-mark{transform:none!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #loginScreen.auth-screen,
-  #loginScreen.auth-screen:hover{transform:none!important;transition:none!important}
-  #loginScreen .auth-brand h1 .za-strobe-za::after,
-  #loginScreen .auth-brand h1 .za-strobe-reports::after{animation:none!important}
-}
+/* v0.3.31: restrained single-pass laser tracing each letter outline */
+#loginScreen .auth-brand h1{color:#eaf3fa!important;-webkit-text-fill-color:#eaf3fa!important;-webkit-text-stroke:0!important;text-shadow:0 1px 1px rgba(0,0,0,.6)!important}
+#loginScreen .auth-brand h1 .za-strobe-za,#loginScreen .auth-brand h1 .za-strobe-reports{position:relative;display:inline-block;isolation:isolate;color:#eaf3fa!important;-webkit-text-fill-color:#eaf3fa!important;-webkit-text-stroke:0!important;text-shadow:0 1px 1px rgba(0,0,0,.6)!important}
+#loginScreen .auth-brand h1 .za-laser-trace{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#loginScreen .auth-brand h1 .za-laser-trace text{fill:none;stroke:#77efff;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:12 700;stroke-dashoffset:0;filter:drop-shadow(0 0 2px #6deeff);animation:za-single-laser 3.8s linear infinite;vector-effect:non-scaling-stroke}
+#loginScreen .auth-brand h1 .za-strobe-reports .za-laser-trace text{stroke:#8bffe0;animation-delay:-1.9s}
+@keyframes za-single-laser{to{stroke-dashoffset:-700}}
+@media(prefers-reduced-motion:reduce){#loginScreen .auth-brand h1 .za-laser-trace text{animation:none!important;stroke-dasharray:0 700;stroke-dashoffset:0}}
 
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
   <div class="auth-topline"><span class="auth-status-dot"></span> ZA REPORTS <span class="auth-topline-note">FLEET OPERATIONS PLATFORM</span></div>
-  <div class="auth-brand"><img class="brand-mark" src="./logo.svg" alt="ZA Reports emblem" width="62" height="62"><div class="auth-brand-copy"><p class="auth-kicker">ONE WORKSPACE. COMPLETE VISIBILITY.</p><h1><span class="za-strobe-za" data-strobe="ZA">ZA</span> <span class="za-strobe-reports" data-strobe="Reports">Reports</span></h1><p class="auth-subtitle">TRIP INTELLIGENCE <i></i> FLEET MANAGEMENT <i></i> OPERATIONAL CONTROL</p></div></div>
+  <div class="auth-brand"><img class="brand-mark" src="./logo.svg" alt="ZA Reports emblem" width="62" height="62"><div class="auth-brand-copy"><p class="auth-kicker">ONE WORKSPACE. COMPLETE VISIBILITY.</p><h1><span class="za-strobe-za">ZA<svg class="za-laser-trace" viewBox="0 0 180 60" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="45" font-family="inherit" font-size="46" font-weight="800" letter-spacing="-1.5">ZA</text></svg></span> <span class="za-strobe-reports">Reports<svg class="za-laser-trace" viewBox="0 0 260 60" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="45" font-family="inherit" font-size="46" font-weight="800" letter-spacing="-1.5">Reports</text></svg></span></h1><p class="auth-subtitle">TRIP INTELLIGENCE <i></i> FLEET MANAGEMENT <i></i> OPERATIONAL CONTROL</p></div></div>
   <div class="auth-intro"><h2>Welcome back</h2><p>Sign in to access your fleet workspace, manage daily operations and keep your records in one place.</p></div>
   <form id="loginForm" class="auth-form">
     <div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" placeholder="Enter your username" required></div>
