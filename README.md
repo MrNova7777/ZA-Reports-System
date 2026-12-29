@@ -20,7 +20,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 ### Trip odometer and pit-stop capture
 - Manual trip reports can record starting/ending odometer readings and multiple pit stops with location, arrival and departure times.
 - GPS trips capture starting odometer, require an ending odometer before closing, and allow pit stops to be logged during the active trip.
-- Trip reports and CSV exports include odometer start/end, odometer distance, and pit-stop locations/times. Existing records without these fields remain readable and show as not recorded.
+- Trip reports include a consolidated fleet odometer history across trips, fuel, inspections, maintenance and tyre records. Trip CSV exports include odometer start/end, odometer distance, and pit-stop locations/times. Existing records without these fields remain readable and show as not recorded.
 
 ## Version 0.2.5 features
 
