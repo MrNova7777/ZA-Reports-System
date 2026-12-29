@@ -24,3 +24,17 @@ An offline-first trip and fuel reporting web application, published as a static 
 - GPS distance is an estimate and can be inaccurate with poor reception. If a trip start time is entered in the past, elapsed time includes the earlier period, but GPS route points and distance are captured only after tracking starts.
 - GPS coordinates are stored locally with GPS trips. This version does not render a street map or upload location data.
 - This is a record-keeping tool, not certified fleet tracking, tax, compliance or odometer software.
+
+## Demo sign-in and fleet workspaces
+
+This concept demo includes three browser-only accounts:
+
+| Role | Username | Password | Workspace access |
+|---|---|---|---|
+| Admin | `admin` | `Admin123!` | Main Fleet and Branch 2 |
+| Fleet Manager | `manager` | `Manager123!` | Main Fleet |
+| Driver | `driver` | `Driver123!` | Main Fleet |
+
+The Admin can switch between the two demo workspaces. Trips, fuel entries, drivers and vehicles are stored separately for each workspace in the current browser. Existing records from the original `za-reports-v1` storage are migrated into Main Fleet the first time the updated app loads. An active GPS trip must be ended before switching workspaces or signing out.
+
+**Demo limitation:** credentials, roles and records are held client-side in browser storage. This is a project demonstration only, not secure authentication, server-enforced permissions, multi-device sync or a production multi-tenant system. Do not use real passwords or sensitive operational data.
