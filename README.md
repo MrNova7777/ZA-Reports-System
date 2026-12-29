@@ -1,3 +1,12 @@
+## Version 0.3.15 dashboard function search
+
+- Added a dashboard search field to find app functions by their visible section names or related text.
+- Search results identify their destination tab; selecting a result opens that tab, scrolls to the matching section and briefly highlights it.
+- Includes nested tools such as Vehicle safety inspections, pit stops and breakdown capture.
+- Search respects the Driver role's hidden fleet registry.
+- Added keyboard support: Enter opens the top result and Escape clears the search.
+- Updated service-worker cache to `za-reports-v34`.
+
 ## Version 0.3.14 workspace and tab reorganisation
 
 - Dashboard is now an overview and quick-navigation landing page, not a second place to enter trips, fuel or browse trip history.
