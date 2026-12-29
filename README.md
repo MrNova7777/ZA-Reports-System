@@ -4,7 +4,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 
 ## Version 0.2.3 features
 
-### Fleet and trip management
+### Driver performance overview\n- Automatically derived driver snapshot showing trip count, recorded distance, assigned and delivered jobs, delivery rate and linked incidents.\n- Intended as a management overview for the demo, not a formal driver safety, HR or disciplinary score.\n\n### Fleet and trip management
 - Driver register with employee IDs, contact numbers and active/inactive status.
 - Vehicle register with registration, make, model and default driver.
 - Manual trip records and GPS trip tracking with driver and vehicle allocation.
