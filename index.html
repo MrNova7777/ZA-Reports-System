@@ -646,6 +646,36 @@ input[type="checkbox"]:focus-visible{
 #trips > article.card,#fuel > article.card{width:100%;min-width:0;max-width:100%}
 #fuel .table,#trips .table,#fleet .table,#customers .table,#planning .table{width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 
+
+/* v0.3.15: dashboard function finder */
+.dashboard-search-card{position:relative;z-index:2}
+.dashboard-search-control{display:flex;align-items:stretch;gap:9px}
+.dashboard-search-control input{min-width:0;flex:1}
+.dashboard-search-results{display:grid;gap:7px;margin-top:10px}
+.dashboard-search-result{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  width:100%;min-width:0;padding:12px 14px;text-align:left;
+  border:1px solid rgba(125,164,199,.2);border-radius:11px;
+  background:linear-gradient(145deg,rgba(28,47,70,.8),rgba(15,28,46,.92));
+}
+.dashboard-search-result span:first-child{min-width:0;overflow-wrap:anywhere;color:#edf6ff}
+.dashboard-search-result span:last-child{flex:0 0 auto;color:#9db1c9;font-size:12px}
+.dashboard-search-result:hover{border-color:rgba(122,194,235,.52);background:rgba(48,66,88,.96)}
+.dashboard-search-empty{margin:4px 2px;color:#9db1c9;font-size:13px}
+.search-target-highlight{
+  outline:2px solid rgba(118,203,184,.82)!important;
+  outline-offset:4px;
+  box-shadow:0 0 0 5px rgba(118,203,184,.11),0 0 26px rgba(118,203,184,.14)!important;
+}
+@media(max-width:520px){
+  .dashboard-search-control{flex-direction:column}
+  .dashboard-search-control button{width:100%}
+  .dashboard-search-result{align-items:flex-start;flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dashboard-search-result{transition:none}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen"><div class="brand" style="margin-bottom:20px"><img class="brand-mark" src="./logo.svg" alt="" width="54" height="54"><div class="brand-copy"><h1>ZA Reports</h1><p>Fleet workspace demonstration</p></div></div><h2>Sign in</h2><p class="hint">Use one of the demonstration accounts below. Each account opens its own role and permitted fleet workspace.</p><form id="loginForm"><div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" required></div><div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div><button class="primary" type="submit" style="width:100%;margin-top:8px">Sign in</button><p id="loginError" class="hint" role="alert"></p></form><div class="demo-accounts"><strong>Demo accounts</strong><br>Admin: <code>admin</code> / <code>Admin123!</code><br>Fleet Manager: <code>manager</code> / <code>Manager123!</code><br>Driver: <code>driver</code> / <code>Driver123!</code><br><br>Demonstration only. Credentials and permissions are stored in this browser and are not secure production authentication.</div></section>
@@ -735,6 +765,16 @@ input[type="checkbox"]:focus-visible{
 </div>
 
 
+
+<article class="card dashboard-search-card">
+  <h2>Find a function</h2>
+  <p class="hint">Search the tools and records in ZA Reports. Try “Vehicle safety inspections”.</p>
+  <div class="dashboard-search-control">
+    <input id="dashboardSearch" type="search" placeholder="Search functions, e.g. Vehicle safety inspections..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dashboardSearchResults">
+    <button type="button" id="clearDashboardSearch">Clear</button>
+  </div>
+  <div id="dashboardSearchResults" class="dashboard-search-results hidden" role="listbox" aria-label="Matching functions"></div>
+</article>
 <article class="card">
   <h2>Quick access</h2>
   <p class="hint">Open the workspace for the task you need. Each operational form and record list lives in one place.</p>
@@ -954,6 +994,106 @@ byId('invoiceForm').addEventListener('submit',e=>{e.preventDefault();const numbe
 document.addEventListener('click',e=>{const b=e.target.closest('.growth-delete');if(!b)return;const kind=b.dataset.kind,id=b.dataset.id;if(!confirm('Delete this '+kind.slice(0,-1)+' record?'))return;db[kind]=db[kind].filter(x=>x.id!==id);persist();render();notify('Record deleted.')});
 byId('growthCsv').addEventListener('click',()=>{const rows=[...db.customers.map(x=>({type:'Customer',name:x.name,reference:x.email,amount:'',status:''})),...db.routes.map(x=>({type:'Route',name:x.name,reference:x.origin+' to '+x.destination,amount:x.km,status:'Estimated km'})),...db.bookings.map(x=>({type:'Booking',name:x.title,reference:x.date+' '+x.time,amount:'',status:x.status})),...db.inventory.map(x=>({type:'Inventory',name:x.name,reference:x.sku,amount:x.qty,status:'On hand'})),...db.invoices.map(x=>({type:'Invoice',name:x.number,reference:x.date,amount:x.amount,status:x.status}))];csv(rows,[['Type','type'],['Name','name'],['Reference','reference'],['Amount / quantity','amount'],['Status','status']],'za-planning-export.csv')});
 byId('bookingDate').value=byId('invoiceDate').value=byId('contactDate').value=today();
+
+
+const dashboardSearch=byId('dashboardSearch');
+const dashboardSearchResults=byId('dashboardSearchResults');
+let dashboardSearchMatches=[];
+function normaliseSearchText(value){
+  return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+}
+function updateDashboardSearch(){
+  const query=normaliseSearchText(dashboardSearch.value);
+  dashboardSearchMatches=[];
+  dashboardSearchResults.replaceChildren();
+  if(!query){
+    dashboardSearchResults.classList.add('hidden');
+    dashboardSearch.setAttribute('aria-expanded','false');
+    return;
+  }
+  const words=query.split(/\s+/).filter(Boolean);
+  const matches=[];
+  document.querySelectorAll('.view article.card h2,.view article.card h3').forEach(heading=>{
+    const card=heading.closest('article.card');
+    const view=heading.closest('.view');
+    if(!card||!view)return;
+    let ancestor=heading.parentElement,blocked=false;
+    while(ancestor&&ancestor!==view){
+      if(ancestor.classList.contains('hidden')){blocked=true;break}
+      ancestor=ancestor.parentElement;
+    }
+    if(blocked)return;
+    const title=heading.textContent.trim();
+    if(!title)return;
+    const titleText=normaliseSearchText(title);
+    const cardText=normaliseSearchText(card.textContent);
+    const allInTitle=words.every(word=>titleText.includes(word));
+    const allInCard=words.every(word=>cardText.includes(word));
+    if(!allInTitle&&!allInCard)return;
+    const score=titleText===query?140:titleText.includes(query)?125:allInTitle?110:allInCard?60:0;
+    const tabButton=[...document.querySelectorAll('[data-tab]')].find(button=>button.dataset.tab===view.id);
+    matches.push({title,view,card,heading,tabName:tabButton?tabButton.textContent.trim():view.id,score});
+  });
+  const unique=new Map();
+  matches.forEach(match=>{
+    const key=match.view.id+'|'+match.title+'|'+match.card.textContent.slice(0,100);
+    if(!unique.has(key)||unique.get(key).score<match.score)unique.set(key,match);
+  });
+  dashboardSearchMatches=[...unique.values()].sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title)).slice(0,10);
+  if(!dashboardSearchMatches.length){
+    const empty=document.createElement('p');
+    empty.className='dashboard-search-empty';
+    empty.textContent='No matching functions found. Try a shorter search.';
+    dashboardSearchResults.append(empty);
+  }else{
+    dashboardSearchMatches.forEach((match,index)=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='dashboard-search-result';
+      button.dataset.searchResult=String(index);
+      button.setAttribute('role','option');
+      const title=document.createElement('span');
+      title.textContent=match.title;
+      const location=document.createElement('span');
+      location.textContent=match.tabName;
+      button.append(title,location);
+      dashboardSearchResults.append(button);
+    });
+  }
+  dashboardSearchResults.classList.remove('hidden');
+  dashboardSearch.setAttribute('aria-expanded','true');
+}
+dashboardSearch.addEventListener('input',updateDashboardSearch);
+dashboardSearch.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){
+    const first=dashboardSearchResults.querySelector('[data-search-result]');
+    if(first){event.preventDefault();first.click()}
+  }else if(event.key==='Escape'){
+    dashboardSearch.value='';
+    updateDashboardSearch();
+  }
+});
+byId('clearDashboardSearch').addEventListener('click',()=>{
+  dashboardSearch.value='';
+  updateDashboardSearch();
+  dashboardSearch.focus();
+});
+dashboardSearchResults.addEventListener('click',event=>{
+  const button=event.target.closest('[data-search-result]');
+  if(!button)return;
+  const match=dashboardSearchMatches[Number(button.dataset.searchResult)];
+  if(!match)return;
+  show(match.view.id);
+  dashboardSearchResults.classList.add('hidden');
+  dashboardSearch.setAttribute('aria-expanded','false');
+  requestAnimationFrame(()=>{
+    match.card.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    match.card.classList.add('search-target-highlight');
+    match.card.setAttribute('tabindex','-1');
+    match.card.focus({preventScroll:true});
+    setTimeout(()=>match.card.classList.remove('search-target-highlight'),1800);
+  });
+});
 
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='reports')report()}
 document.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.tab)));document.querySelectorAll('[data-goto]').forEach(x=>x.addEventListener('click',()=>show(x.dataset.goto)));
