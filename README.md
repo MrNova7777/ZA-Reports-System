@@ -2,7 +2,21 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.2.4 features
+## Version 0.2.5 features
+
+### Planning, customers and finance
+- Customer directory with contact details.
+- Route estimate planner using entered coordinates and straight-line distance. It is not turn-by-turn road routing.
+- Fleet scheduling calendar-style booking register for jobs, dates, drivers and vehicles, with unsafe vehicle checks.
+- Spare parts and consumables inventory with reorder thresholds.
+- Customer invoice and payment register with duplicate invoice number checks and outstanding balances. It is a record-keeping demo, not tax-compliant invoicing or payment processing.
+- Indicative fleet contribution snapshot comparing recorded invoice revenue with recorded fuel, maintenance and operating expenses. It excludes unrecorded costs and accounting/tax treatment.
+- Planning data CSV export. These records are included in JSON backups.
+
+### Fuel price source transparency
+- The fuel-price panel links to official DMPR and CEF sources. Placeholder rates remain explicitly labelled and are not live prices; automatic official feed integration is not yet connected. DMPR publishes monthly regulated price adjustments and CEF provides daily indicative data.
+
+## Version 0.2.5 features
 
 ### Bulk driver and vehicle lists
 - Downloadable CSV templates for driver and vehicle lists, editable in spreadsheet software.
