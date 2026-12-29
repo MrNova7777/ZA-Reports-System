@@ -1,3 +1,10 @@
+## Version 0.3.12 checkbox hover refinement
+
+- Prevented the general text-field hover treatment from drawing an extra outline around checkboxes.
+- Standardised checkbox dimensions and accent colour while retaining native checked-state behaviour.
+- Kept a clear keyboard-only focus indicator for accessibility.
+- Updated service-worker cache to `za-reports-v31`.
+
 ## Version 0.3.11 responsive stacked navigation tabs
 
 - Fixed navigation tab collisions at half-screen and mobile widths by switching the tab bar to a vertical, full-width list below 900px.
