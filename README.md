@@ -1,3 +1,12 @@
+## Version 0.3.17 balanced header sizing
+
+- Increased the brand emblem and ZA Reports title to a more readable scale.
+- Enlarged the analog clock, live time and date while keeping them aligned in the compact header.
+- Restored comfortable sizing to connection status, account badge, workspace selector and sign-out control.
+- Increased backup toolbar text and button size slightly without bringing back the previous large empty gaps.
+- Retained responsive sizing for mobile and tablet widths.
+- Updated service-worker cache to `za-reports-v36`.
+
 ## Version 0.3.16 compact professional header
 
 - Reduced the top header height, logo size, title size and excess padding.
