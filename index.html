@@ -340,6 +340,48 @@ footer{color:#8198b2}
   .card,button,.button{transition:none}
 }
 
+
+
+/* v0.3.5: purposeful motion for navigation and workspace changes */
+@keyframes za-tab-arrive{
+  0%{transform:translateY(2px) scale(.975);filter:brightness(.88)}
+  65%{transform:translateY(-1px) scale(1.012);filter:brightness(1.12)}
+  100%{transform:translateY(0) scale(1);filter:brightness(1)}
+}
+@keyframes za-view-arrive{
+  from{opacity:0;transform:translateY(9px);filter:blur(2px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes za-card-arrive{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.tabs{position:relative;isolation:isolate}
+.tabs button{position:relative;overflow:hidden;will-change:transform}
+.tabs button:after{
+  content:"";position:absolute;left:18%;right:18%;bottom:4px;height:2px;border-radius:4px;
+  background:linear-gradient(90deg,transparent,#8de7ed,#a9a0ff,transparent);
+  opacity:0;transform:scaleX(.35);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.tabs button.active:after{opacity:.9;transform:scaleX(1)}
+.tabs button.active{animation:za-tab-arrive .34s cubic-bezier(.2,.8,.2,1) both}
+.tabs button:focus-visible{outline:2px solid #8bd4f4;outline-offset:2px}
+.view:not(.hidden){animation:za-view-arrive .32s cubic-bezier(.2,.75,.25,1) both}
+.view:not(.hidden) .card{animation:za-card-arrive .38s ease both}
+.view:not(.hidden) .card:nth-child(2){animation-delay:.045s}
+.view:not(.hidden) .card:nth-child(3){animation-delay:.08s}
+.view:not(.hidden) .card:nth-child(4){animation-delay:.11s}
+.card,button,.button{transform-origin:center}
+@media(hover:hover){
+  .card{transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+  .card:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .tabs button.active,.view:not(.hidden),.view:not(.hidden) .card{animation:none!important}
+  .tabs button:after{transition:none}
+  .card{transform:none!important}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen"><div class="brand" style="margin-bottom:20px"><img class="brand-mark" src="./logo.svg" alt="" width="54" height="54"><div class="brand-copy"><h1>ZA Reports</h1><p>Fleet workspace demonstration</p></div></div><h2>Sign in</h2><p class="hint">Use one of the demonstration accounts below. Each account opens its own role and permitted fleet workspace.</p><form id="loginForm"><div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" required></div><div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div><button class="primary" type="submit" style="width:100%;margin-top:8px">Sign in</button><p id="loginError" class="hint" role="alert"></p></form><div class="demo-accounts"><strong>Demo accounts</strong><br>Admin: <code>admin</code> / <code>Admin123!</code><br>Fleet Manager: <code>manager</code> / <code>Manager123!</code><br>Driver: <code>driver</code> / <code>Driver123!</code><br><br>Demonstration only. Credentials and permissions are stored in this browser and are not secure production authentication.</div></section>
