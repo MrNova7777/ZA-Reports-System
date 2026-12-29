@@ -947,6 +947,118 @@ header.app-header{
 .demo-copy-status{min-height:15px;margin:7px 0 0;color:#80dfc3;font-size:10px}
 @media(max-width:600px){.demo-account-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.demo-credentials{grid-column:1;grid-row:2}.demo-copy-btn{grid-column:2;grid-row:1;align-self:center}.demo-copy-status{margin-top:8px}}
 
+
+/* v0.3.24: readable wordmark and genuinely dimensional login presentation */
+.brand-copy h1{
+  color:#eaf7ff;
+  -webkit-text-fill-color:#eaf7ff;
+  background:linear-gradient(100deg,#f4f9ff 4%,#a8d8f7 48%,#9a9bf2 78%,#70e2d0);
+}
+@supports (-webkit-background-clip:text){
+  .brand-copy h1{
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+  }
+}
+#loginScreen .auth-brand h1 span{
+  display:inline-block;
+  color:#a9def8;
+  -webkit-text-fill-color:#a9def8;
+  background:linear-gradient(180deg,#f5fcff 0%,#b9e5fb 36%,#83c8ed 70%,#83e3d2 100%);
+  text-shadow:0 1px 0 #25445c,0 2px 0 #1d3a50,0 4px 0 rgba(11,30,47,.8),0 8px 16px rgba(0,0,0,.48),0 0 24px rgba(105,190,225,.25);
+  filter:drop-shadow(0 3px 4px rgba(30,91,119,.28));
+}
+@supports (-webkit-background-clip:text){
+  #loginScreen .auth-brand h1 span{
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+  }
+}
+#loginScreen.auth-screen{
+  overflow:visible;
+  isolation:isolate;
+  transform-style:preserve-3d;
+  transform:perspective(1500px) rotateX(2deg) rotateY(-1deg) translateZ(0);
+  transform-origin:50% 0%;
+  border:1px solid rgba(157,202,231,.58);
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(144,205,239,.19),transparent 34%),
+    radial-gradient(ellipse at 100% 12%,rgba(87,174,233,.22),transparent 40%),
+    linear-gradient(145deg,#263f5b 0%,#192d46 43%,#101e32 100%);
+  box-shadow:
+    0 58px 85px -34px rgba(0,0,0,.9),
+    0 28px 48px rgba(0,0,0,.56),
+    0 5px 0 rgba(119,177,211,.24),
+    0 0 0 1px rgba(181,220,244,.12),
+    inset 0 2px 0 rgba(255,255,255,.23),
+    inset 0 -3px 0 rgba(3,12,24,.66),
+    inset 3px 0 0 rgba(255,255,255,.055),
+    inset -3px 0 0 rgba(3,12,24,.24);
+  transition:transform .32s cubic-bezier(.2,.75,.25,1),box-shadow .32s ease,border-color .32s ease;
+}
+#loginScreen.auth-screen::before{
+  z-index:2;
+  height:4px;
+  border-radius:24px 24px 0 0;
+  background:linear-gradient(90deg,#a0f2df 0%,#68c9f0 43%,#a6a4f5 76%,rgba(166,164,245,0) 100%);
+  box-shadow:0 2px 14px rgba(92,192,224,.42);
+}
+#loginScreen.auth-screen::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:2px;
+  border:1px solid rgba(210,234,249,.11);
+  border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.22);
+  background:linear-gradient(118deg,rgba(255,255,255,.055),transparent 25%,transparent 72%,rgba(137,185,225,.045));
+  pointer-events:none;
+}
+#loginScreen.auth-screen > *{
+  position:relative;
+  z-index:1;
+  transform:translateZ(22px);
+}
+#loginScreen .auth-brand{
+  transform:translateZ(34px);
+}
+#loginScreen .auth-brand .brand-mark{
+  transform:perspective(520px) rotateY(-10deg) rotateX(5deg) translateZ(28px);
+  border-color:rgba(197,231,249,.68);
+  box-shadow:
+    0 22px 30px rgba(0,0,0,.5),
+    0 7px 0 rgba(46,82,111,.72),
+    0 0 32px rgba(79,174,218,.3),
+    inset 0 2px 3px rgba(255,255,255,.34),
+    inset 0 -7px 12px rgba(2,10,23,.34);
+}
+#loginScreen.auth-screen:hover{
+  transform:perspective(1500px) rotateX(0deg) rotateY(0deg) translateY(-5px) translateZ(8px);
+  border-color:rgba(180,222,244,.78);
+  box-shadow:
+    0 66px 95px -34px rgba(0,0,0,.92),
+    0 32px 54px rgba(0,0,0,.6),
+    0 5px 0 rgba(119,177,211,.3),
+    0 0 34px rgba(73,156,207,.13),
+    inset 0 2px 0 rgba(255,255,255,.25),
+    inset 0 -3px 0 rgba(3,12,24,.66);
+}
+@media(max-width:700px){
+  #loginScreen.auth-screen{transform:perspective(1200px) rotateX(1deg)}
+  #loginScreen.auth-screen:hover{transform:none}
+  #loginScreen.auth-screen > *{transform:none}
+  #loginScreen .auth-brand{transform:none}
+  #loginScreen .auth-brand .brand-mark{transform:perspective(420px) rotateY(-5deg) rotateX(3deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #loginScreen.auth-screen{transition:none}
+  #loginScreen.auth-screen:hover{transform:none}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
