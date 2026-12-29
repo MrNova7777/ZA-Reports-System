@@ -2,7 +2,7 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.3.0 features
+## Version 0.3.1 features
 
 ### Manual trip locations and distance
 - Trip tracker now captures a starting location and destination.
@@ -11,7 +11,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 - Trip exports retain the entered locations, distance and distance source.
 - Manual distance should be the actual route/road distance, not straight-line distance.
 
-## Version 0.3.0 features
+## Version 0.3.1 features
 
 ### Trip breakdown reporting
 - Manual and GPS trips can record whether a breakdown occurred.
@@ -131,3 +131,9 @@ The register includes common operational records, but requirements depend on the
 - [Department of Transport: National Land Transport Act and regulations](https://www.transport.gov.za/)
 
 For example, the Government's PrDP guidance identifies categories of goods and passenger vehicles for which a PrDP is required, while the Department of Transport explains roadworthiness testing requirements. These rules are not universal to every vehicle in every fleet. Verify the current rules for your specific operation.
+
+
+## v0.3.1 visual refresh
+- Refined form fields, dropdowns, file inputs and focus states with a softer dark-slate treatment.
+- Updated the main navigation tabs with a cleaner segmented style and improved horizontal scrolling on smaller screens.
+- No application data model or feature behaviour changed.
