@@ -4,7 +4,7 @@ An offline-first trip and fuel reporting web application, published as a static 
 
 ## Included in version 0.1.0
 - GPS trip tracking using browser location permission, estimated distance and elapsed time.
-- Manual trip entry for journeys without GPS.
+- Manual trip entry for journeys without GPS.\n- Driver register with contact and employee ID, plus active/inactive status.\n- Vehicle register with registration, make, model and optional default driver.\n- Mandatory driver and vehicle selection for both GPS and manual trips. Driver name and registration are snapshotted into each trip and included in trip history and CSV exports.
 - Fuel purchase log in South African rand (ZAR), litres, station and optional odometer.
 - Dashboard totals and date-filtered reports.
 - CSV exports, printable reports, and JSON backup/restore.
