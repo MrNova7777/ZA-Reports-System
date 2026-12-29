@@ -2,14 +2,15 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.2.6 features
+## Version 0.2.7 features
 
 ### Planning, customers and finance
-- Customer directory with contact details.
+- Customer directory with contact details and a dated contact-history / follow-up log.
 - Route estimate planner using entered coordinates and straight-line distance. It is not turn-by-turn road routing.
 - Fleet scheduling calendar-style booking register for jobs, dates, drivers and vehicles, with unsafe vehicle checks.
 - Spare parts and consumables inventory with reorder thresholds.
 - Customer invoice and payment register with duplicate invoice number checks and outstanding balances. It is a record-keeping demo, not tax-compliant invoicing or payment processing.
+- Monthly fuel, maintenance and operating cost trends.
 - Indicative fleet contribution snapshot comparing recorded invoice revenue with recorded fuel, maintenance and operating expenses. It excludes unrecorded costs and accounting/tax treatment.
 - Planning data CSV export. These records are included in JSON backups.
 
