@@ -2,7 +2,7 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.2.2 features
+## Version 0.2.3 features
 
 ### Fleet and trip management
 - Driver register with employee IDs, contact numbers and active/inactive status.
@@ -23,6 +23,11 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 - Defect and unsafe-to-operate records. A vehicle marked unsafe is shown as off-road and blocked from new trips and delivery dispatch until a later safe inspection is recorded.
 - Maintenance and repair history with odometer, work type, supplier, cost and next service date / odometer.
 - Maintenance due and overdue indicators based on the latest recorded odometer and service schedule.
+
+### Tyre and wheel management
+- Vehicle-linked tyre register with position, brand, size, serial / DOT reference, fitment date, odometer, tread depth, status, cost and notes.
+- Track tyres through in-service, rotation, repair, retread, removal and scrapping states.
+- CSV export and JSON backup / restore support. This is an operational tracking concept, not a tyre safety or legal compliance certification.
 
 ### Compliance document register
 - Vehicle and driver document expiry tracking.
