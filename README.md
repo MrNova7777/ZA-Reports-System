@@ -34,7 +34,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 - Dispatch and delivery register with unique job / waybill reference, customer, driver, vehicle, collection and destination.
 - Load description, package quantity, weight, consignor, consignee, receiver contact and loading instructions.
 - Delivery status tracking, editable recipient and proof-of-delivery reference. Marking a job delivered prompts when no POD reference has been entered.
-- Import up to 3 JPG, PNG or WebP proof-of-delivery images per delivery. Images are resized to a maximum 1600 px and compressed to no more than 1 MB each; original files are limited to 10 MB each, with a 10 MB total image-storage cap per workspace. Attachments are stored in IndexedDB, separate from normal fleet records, and included in JSON backups.
+- Import up to 3 JPG, PNG or WebP images per manual trip, GPS trip or delivery/POD record. Images are resized to a maximum 1600 px and compressed to no more than 1 MB each; original files are limited to 10 MB each, with a 10 MB total image-storage cap per workspace. Attachments are stored in IndexedDB, separate from normal fleet records, and included in JSON backups.
 - Operating expense register for tolls, parking, cleaning, permits/admin, accommodation, allowances and other costs.
 - Incident and breakdown register with severity, location, description and follow-up action.
 
@@ -59,7 +59,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 - Do not store sensitive personal information, identity documents, medical records or confidential customer data in this demo.
 - GPS requires HTTPS and location permission. Keep the page open while tracking; device battery management may interrupt it.
 - GPS distance can be inaccurate with poor reception. If a trip start time is entered in the past, elapsed time includes the earlier period, but GPS route points and distance are captured only after tracking starts.
-- This version does not upload route coordinates or sync POD attachments to a server. POD images are stored locally in this browser only and included in exported JSON backups.
+- This version does not upload route coordinates or sync trip/POD attachments to a server. Images are stored locally in this browser only and included in exported JSON backups.
 - The safety checklist is an internal operational record, not a statutory inspection or roadworthy certificate.
 - The document register is a reminder tool, not legal advice or a compliance determination. Confirm requirements for each vehicle, driver, load and service with the relevant authority.
 
