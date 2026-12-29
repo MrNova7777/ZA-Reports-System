@@ -1,7 +1,7 @@
 {
   "name": "ZA Reports",
   "short_name": "ZA Reports",
-  "description": "Offline-first trip and fuel reporting",
+  "description": "Offline-first fleet, trip, fuel and logistics reporting",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
