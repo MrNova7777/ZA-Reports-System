@@ -1219,6 +1219,55 @@ header.app-header{
   #loginScreen .auth-brand .brand-mark{transform:none!important}
 }
 
+
+/* v0.3.26: neon letter-edge lighting */
+#loginScreen .auth-brand h1{
+  color:#effdff;
+  -webkit-text-fill-color:#effdff;
+  -webkit-text-stroke:1.15px rgba(113,242,255,.98);
+  text-shadow:
+    0 0 1px #ffffff,
+    0 0 3px rgba(213,253,255,.98),
+    0 0 7px rgba(83,237,255,.98),
+    0 0 15px rgba(0,207,255,.88),
+    0 0 28px rgba(0,145,255,.64),
+    0 0 42px rgba(117,75,255,.32);
+  animation:za-neon-title-pulse 4.2s ease-in-out infinite;
+}
+#loginScreen .auth-brand h1 span{
+  -webkit-text-stroke:1.25px rgba(133,255,230,.98);
+  text-shadow:
+    0 0 1px #ffffff,
+    0 0 3px rgba(221,255,249,.98),
+    0 0 7px rgba(105,255,222,.98),
+    0 0 15px rgba(0,242,190,.9),
+    0 0 27px rgba(0,201,220,.68),
+    0 0 43px rgba(42,125,255,.38);
+  animation:za-wordmark-shine 6s ease-in-out infinite,za-neon-report-pulse 3.6s ease-in-out infinite;
+}
+@keyframes za-neon-title-pulse{
+  0%,100%{
+    text-shadow:0 0 1px #fff,0 0 3px rgba(213,253,255,.98),0 0 7px rgba(83,237,255,.98),0 0 15px rgba(0,207,255,.88),0 0 28px rgba(0,145,255,.64),0 0 42px rgba(117,75,255,.32);
+  }
+  50%{
+    text-shadow:0 0 2px #fff,0 0 5px #d5fdff,0 0 10px #53edff,0 0 21px rgba(0,207,255,.98),0 0 36px rgba(0,145,255,.78),0 0 52px rgba(117,75,255,.43);
+  }
+}
+@keyframes za-neon-report-pulse{
+  0%,100%{
+    text-shadow:0 0 1px #fff,0 0 3px rgba(221,255,249,.98),0 0 7px rgba(105,255,222,.98),0 0 15px rgba(0,242,190,.9),0 0 27px rgba(0,201,220,.68),0 0 43px rgba(42,125,255,.38);
+  }
+  50%{
+    text-shadow:0 0 2px #fff,0 0 5px #ddfff9,0 0 10px #69ffde,0 0 21px rgba(0,242,190,1),0 0 36px rgba(0,201,220,.82),0 0 53px rgba(42,125,255,.48);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #loginScreen .auth-brand h1,
+  #loginScreen .auth-brand h1 span{
+    animation:none!important;
+  }
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
