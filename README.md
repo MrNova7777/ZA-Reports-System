@@ -1,3 +1,9 @@
+## Version 0.3.11 responsive stacked navigation tabs
+
+- Fixed navigation tab collisions at half-screen and mobile widths by switching the tab bar to a vertical, full-width list below 900px.
+- Allowed longer tab labels to wrap cleanly while preserving the horizontal desktop navigation.
+- Updated service-worker cache to `za-reports-v30`.
+
 ## Version 0.3.10 responsive Planning & Finance layout
 
 - Fixed half-screen and tablet-width layout by stacking the Planning & Finance two-column panels before they become cramped.
