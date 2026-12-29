@@ -3,7 +3,7 @@
 An offline-first trip and fuel reporting web application, published as a static GitHub Pages site.
 
 ## Included in version 0.1.0
-- GPS trip tracking using browser location permission, estimated distance and elapsed time.
+- GPS trip tracking using browser location permission, estimated distance and elapsed time, with an editable trip start date and time for vehicles already on the road. GPS distance capture begins when tracking is activated.
 - Manual trip entry for journeys without GPS.\n- Driver register with contact and employee ID, plus active/inactive status.\n- Vehicle register with registration, make, model and optional default driver.\n- Mandatory driver and vehicle selection for both GPS and manual trips. Driver name and registration are snapshotted into each trip and included in trip history and CSV exports.
 - Fuel purchase log in South African rand (ZAR), litres, station and optional odometer.
 - Dashboard totals and date-filtered reports.
@@ -21,6 +21,6 @@ An offline-first trip and fuel reporting web application, published as a static 
 - Records stay in the browser's local storage on this device. There is no cloud sync or multi-user access.
 - Export backups regularly. Clearing browser data can erase records.
 - GPS requires HTTPS and location permission. Keep the page open while tracking; device battery management may interrupt it.
-- GPS distance is an estimate and can be inaccurate with poor reception.
+- GPS distance is an estimate and can be inaccurate with poor reception. If a trip start time is entered in the past, elapsed time includes the earlier period, but GPS route points and distance are captured only after tracking starts.
 - GPS coordinates are stored locally with GPS trips. This version does not render a street map or upload location data.
 - This is a record-keeping tool, not certified fleet tracking, tax, compliance or odometer software.
