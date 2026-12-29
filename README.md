@@ -38,3 +38,14 @@ This concept demo includes three browser-only accounts:
 The Admin can switch between the two demo workspaces. Trips, fuel entries, drivers and vehicles are stored separately for each workspace in the current browser. Existing records from the original `za-reports-v1` storage are migrated into Main Fleet the first time the updated app loads. An active GPS trip must be ended before switching workspaces or signing out.
 
 **Demo limitation:** credentials, roles and records are held client-side in browser storage. This is a project demonstration only, not secure authentication, server-enforced permissions, multi-device sync or a production multi-tenant system. Do not use real passwords or sensitive operational data.
+
+## Odometer-based fuel reporting
+
+Fuel entries are linked to a vehicle and require an odometer reading. Mark a fill-up as **Full tank** when the tank has been filled completely. The fuel-efficiency report uses consecutive full-tank readings for the same vehicle (full-to-full method), includes any partial fills between those readings, and calculates:
+
+- Distance travelled between full-tank readings.
+- Fuel consumption in litres per 100 km.
+- Fuel cost per kilometre.
+- Number of valid calculation intervals and detected odometer decreases/resets.
+
+An odometer decrease breaks the calculation interval rather than producing a negative distance. At least two valid full-tank readings are needed. Older fuel entries without a vehicle association are retained in history but are not used for per-vehicle efficiency calculations. Fuel CSV exports include vehicle, odometer and full-tank status.
