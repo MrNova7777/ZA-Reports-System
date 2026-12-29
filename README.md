@@ -1,3 +1,9 @@
+## Version 0.3.3 border refinement
+
+- Unified border treatment across cards, forms, buttons, tabs, tables, dialogs, and supporting panels.
+- Added softer layered edges, subtle inset highlights, clearer hover/focus borders, and restrained depth for a more cohesive fleet-management interface.
+- Service-worker cache updated to `za-reports-v22`.
+
 ## Version 0.3.2 dropdown refinement
 
 - Refined all native select controls with consistent dark surfaces, clearer dropdown indicators, improved spacing, readable option lists, and matching hover, focus, and disabled states.
