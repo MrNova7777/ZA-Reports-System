@@ -20,7 +20,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 
 ### Safety and maintenance
 - Pre-trip / post-trip checklist covering tyres, brakes, lights, mirrors, fluids, seatbelts, horn/wipers and body/safety equipment.
-- Defect and unsafe-to-operate records. A vehicle marked unsafe is blocked from new trips and delivery dispatch until a later safe inspection is recorded.
+- Defect and unsafe-to-operate records. A vehicle marked unsafe is shown as off-road and blocked from new trips and delivery dispatch until a later safe inspection is recorded.
 - Maintenance and repair history with odometer, work type, supplier, cost and next service date / odometer.
 - Maintenance due and overdue indicators based on the latest recorded odometer and service schedule.
 
@@ -33,7 +33,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 ### Logistics operations
 - Dispatch and delivery register with unique job / waybill reference, customer, driver, vehicle, collection and destination.
 - Load description, package quantity, weight, consignor, consignee, receiver contact and loading instructions.
-- Delivery status tracking, recipient and proof-of-delivery reference.
+- Delivery status tracking, editable recipient and proof-of-delivery reference. Marking a job delivered prompts when no POD reference has been entered.
 - Operating expense register for tolls, parking, cleaning, permits/admin, accommodation, allowances and other costs.
 - Incident and breakdown register with severity, location, description and follow-up action.
 
@@ -41,7 +41,7 @@ ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web
 - Dashboard, date-filtered trip/fuel reports, fuel efficiency and per-vehicle operating cost per kilometre.
 - Operating cost reports combine fuel, recorded maintenance and other recorded expenses.
 - CSV exports for trips, fuel, inspections, maintenance, documents, expenses, incidents and deliveries.
-- JSON backup and restore includes all operational records.
+- JSON backup and restore includes all operational records. Operations records can be deleted when entered in error; delivery recipient and POD details can be updated after delivery.
 - Browser-local storage and service-worker caching for offline app loading.
 
 ## Publish with GitHub Pages
