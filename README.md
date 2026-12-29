@@ -1,3 +1,9 @@
+## Version 0.3.8 save button styling
+
+- Replaced the bright multi-colour primary/save button gradient with a consistent solid teal-glass finish.
+- Added subtle glass highlights, restrained glow, and matching hover/pressed states.
+- Updated the service-worker cache to za-reports-v27.
+
 ## Version 0.3.7 analog and digital clock
 
 - Added a visible analog clock face with moving hour, minute and second hands above the dashboard date.
