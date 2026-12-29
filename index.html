@@ -1481,11 +1481,85 @@ header.app-header{
   #loginScreen.auth-screen:hover{transform:none!important}
 }
 
+
+/* v0.3.30: restore true mouse-following card tilt and travelling outline strobes */
+#loginScreen.auth-screen{
+  --za-pointer-x:0deg;
+  --za-pointer-y:0deg;
+  transform:perspective(1100px) rotateX(var(--za-pointer-y)) rotateY(var(--za-pointer-x)) translateY(0)!important;
+  transform-style:preserve-3d!important;
+  transition:transform .16s ease-out,border-color .28s ease,box-shadow .28s ease!important;
+  will-change:transform;
+}
+#loginScreen.auth-screen:hover{
+  transform:perspective(1100px) rotateX(var(--za-pointer-y)) rotateY(var(--za-pointer-x)) translateY(-7px)!important;
+}
+#loginScreen.auth-screen > *{transform:translateZ(18px)!important}
+#loginScreen .auth-brand{transform:translateZ(30px)!important}
+#loginScreen .auth-brand .brand-mark{transform:translateZ(22px)!important}
+#loginScreen .auth-brand h1,
+#loginScreen .auth-brand h1 span{
+  color:#edf5fc!important;
+  -webkit-text-fill-color:#edf5fc!important;
+  -webkit-text-stroke:.7px rgba(153,222,248,.88);
+  text-shadow:0 1px 1px rgba(3,13,25,.95),0 0 1px rgba(221,248,255,.55)!important;
+  animation:none!important;
+  position:relative;
+}
+#loginScreen .auth-brand h1 span{
+  -webkit-text-stroke:.75px rgba(142,255,224,.9);
+}
+#loginScreen .auth-brand h1 .za-strobe-za,
+#loginScreen .auth-brand h1 .za-strobe-reports{
+  display:inline-block;
+  position:relative;
+  isolation:isolate;
+}
+#loginScreen .auth-brand h1 .za-strobe-za::after,
+#loginScreen .auth-brand h1 .za-strobe-reports::after{
+  content:attr(data-strobe);
+  position:absolute;
+  inset:0;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px rgba(116,236,255,.9);
+  pointer-events:none;
+  text-shadow:0 -2px 2px rgba(112,235,255,.0);
+  animation:za-outline-run 2.8s linear infinite;
+}
+#loginScreen .auth-brand h1 .za-strobe-reports::after{
+  -webkit-text-stroke:1px rgba(121,255,222,.9);
+  animation-delay:-1.15s;
+}
+@keyframes za-outline-run{
+  0%,100%{text-shadow:0 -3px 2px rgba(123,239,255,0),1px -2px 2px rgba(123,239,255,.12),0 0 2px rgba(123,239,255,.08)}
+  12.5%{text-shadow:2px -2px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
+  25%{text-shadow:3px 0 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
+  37.5%{text-shadow:2px 2px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
+  50%{text-shadow:0 3px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
+  62.5%{text-shadow:-2px 2px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
+  75%{text-shadow:-3px 0 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
+  87.5%{text-shadow:-2px -2px 2px rgba(123,239,255,.95),0 0 7px rgba(0,195,255,.58)}
+}
+@media(max-width:700px){
+  #loginScreen.auth-screen,
+  #loginScreen.auth-screen:hover{transform:none!important;will-change:auto}
+  #loginScreen.auth-screen > *{transform:none!important}
+  #loginScreen .auth-brand{transform:none!important}
+  #loginScreen .auth-brand .brand-mark{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #loginScreen.auth-screen,
+  #loginScreen.auth-screen:hover{transform:none!important;transition:none!important}
+  #loginScreen .auth-brand h1 .za-strobe-za::after,
+  #loginScreen .auth-brand h1 .za-strobe-reports::after{animation:none!important}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
   <div class="auth-topline"><span class="auth-status-dot"></span> ZA REPORTS <span class="auth-topline-note">FLEET OPERATIONS PLATFORM</span></div>
-  <div class="auth-brand"><img class="brand-mark" src="./logo.svg" alt="ZA Reports emblem" width="62" height="62"><div class="auth-brand-copy"><p class="auth-kicker">ONE WORKSPACE. COMPLETE VISIBILITY.</p><h1>ZA <span>Reports</span></h1><p class="auth-subtitle">TRIP INTELLIGENCE <i></i> FLEET MANAGEMENT <i></i> OPERATIONAL CONTROL</p></div></div>
+  <div class="auth-brand"><img class="brand-mark" src="./logo.svg" alt="ZA Reports emblem" width="62" height="62"><div class="auth-brand-copy"><p class="auth-kicker">ONE WORKSPACE. COMPLETE VISIBILITY.</p><h1><span class="za-strobe-za" data-strobe="ZA">ZA</span> <span class="za-strobe-reports" data-strobe="Reports">Reports</span></h1><p class="auth-subtitle">TRIP INTELLIGENCE <i></i> FLEET MANAGEMENT <i></i> OPERATIONAL CONTROL</p></div></div>
   <div class="auth-intro"><h2>Welcome back</h2><p>Sign in to access your fleet workspace, manage daily operations and keep your records in one place.</p></div>
   <form id="loginForm" class="auth-form">
     <div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" placeholder="Enter your username" required></div>
@@ -2001,6 +2075,25 @@ byId('inspectionDate').value=byId('maintenanceDate').value=byId('expenseDate').v
 byId('backup').addEventListener('click',async()=>{try{const imgs=await workspaceImages(),deliveryImages=[],tripImages=[],attachments=await Promise.all(imgs.map(async x=>({recordType:x.recordType||(x.tripId?'trip':'delivery'),recordId:x.recordId||x.tripId||x.deliveryId,stage:x.stage||'unlabelled',name:x.name,type:x.type,dataUrl:await blobDataUrl(x.blob)})));download(new Blob([JSON.stringify({version:4,exportedAt:new Date().toISOString(),trips:db.trips,fuel:db.fuel,drivers:db.drivers,vehicles:db.vehicles,inspections:db.inspections,maintenance:db.maintenance,documents:db.documents,expenses:db.expenses,incidents:db.incidents,deliveries:db.deliveries,tyres:db.tyres,customers:db.customers,routes:db.routes,bookings:db.bookings,inventory:db.inventory,invoices:db.invoices,customerInteractions:db.customerInteractions,deliveryImages,tripImages,attachments},null,2)],{type:'application/json'}),'za-reports-backup-'+today()+'.json');notify('Backup exported with '+attachments.length+' image(s).')}catch(err){notify('Backup export failed: '+err.message)}});
 byId('restore').addEventListener('click',()=>byId('backupFile').click());byId('backupFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.trips)||!Array.isArray(x.fuel))throw Error('Invalid backup file.');if(!confirm('Replace current records with '+x.trips.length+' trips, '+x.fuel.length+' fuel entries and '+((Array.isArray(x.attachments)?x.attachments.length:0)+(Array.isArray(x.deliveryImages)?x.deliveryImages.length:0)+(Array.isArray(x.tripImages)?x.tripImages.length:0))+' images?'))return;for(const old of await workspaceImages())await imageDbAction('readwrite','delete',old.key);db={trips:x.trips,fuel:x.fuel,drivers:Array.isArray(x.drivers)?x.drivers:[],vehicles:Array.isArray(x.vehicles)?x.vehicles:[],inspections:Array.isArray(x.inspections)?x.inspections:[],maintenance:Array.isArray(x.maintenance)?x.maintenance:[],documents:Array.isArray(x.documents)?x.documents:[],expenses:Array.isArray(x.expenses)?x.expenses:[],incidents:Array.isArray(x.incidents)?x.incidents:[],deliveries:Array.isArray(x.deliveries)?x.deliveries:[],tyres:Array.isArray(x.tyres)?x.tyres:[],customers:Array.isArray(x.customers)?x.customers:[],routes:Array.isArray(x.routes)?x.routes:[],bookings:Array.isArray(x.bookings)?x.bookings:[],inventory:Array.isArray(x.inventory)?x.inventory:[],invoices:Array.isArray(x.invoices)?x.invoices:[],customerInteractions:Array.isArray(x.customerInteractions)?x.customerInteractions:[]};let restored=0,bytes=0;for(const item of Array.isArray(x.deliveryImages)?x.deliveryImages:[]){if(!db.deliveries.some(d=>d.id===item.deliveryId))continue;const blob=dataUrlBlob(item.dataUrl);if(!blob.type.startsWith('image/')||blob.size>MAX_IMAGE_BYTES||bytes+blob.size>MAX_WORKSPACE_IMAGE_BYTES)continue;if((await workspaceImages()).filter(y=>y.deliveryId===item.deliveryId).length>=MAX_IMAGES_PER_DELIVERY)continue;const id=crypto.randomUUID();await imageDbAction('readwrite','put',{key:currentWorkspace+':'+item.deliveryId+':'+id,id,workspace:currentWorkspace,deliveryId:item.deliveryId,name:String(item.name||'Restored image').slice(0,120),type:blob.type,size:blob.size,blob,createdAt:new Date().toISOString()});bytes+=blob.size;restored++}for(const item of Array.isArray(x.tripImages)?x.tripImages:[]){if(!db.trips.some(t=>t.id===item.tripId))continue;const blob=dataUrlBlob(item.dataUrl);if(!blob.type.startsWith('image/')||blob.size>MAX_IMAGE_BYTES||bytes+blob.size>MAX_WORKSPACE_IMAGE_BYTES)continue;if((await workspaceImages()).filter(y=>y.tripId===item.tripId).length>=MAX_IMAGES_PER_DELIVERY)continue;const id=crypto.randomUUID();await imageDbAction('readwrite','put',{key:currentWorkspace+':trip:'+item.tripId+':'+id,id,workspace:currentWorkspace,tripId:item.tripId,name:String(item.name||'Restored image').slice(0,120),type:blob.type,size:blob.size,blob,createdAt:new Date().toISOString()});bytes+=blob.size;restored++}if(Array.isArray(x.attachments))for(const item of x.attachments){const target=item.recordType==='trip'?db.trips:item.recordType==='inspection'?db.inspections:item.recordType==='maintenance'?db.maintenance:db.deliveries;if(!target.some(y=>y.id===item.recordId))continue;const blob=dataUrlBlob(item.dataUrl);if(!blob.type.startsWith('image/')||blob.size>MAX_IMAGE_BYTES||bytes+blob.size>MAX_WORKSPACE_IMAGE_BYTES)continue;const existing=(await workspaceImages()).filter(y=>y.recordType===item.recordType&&y.recordId===item.recordId);if(existing.length>=6)continue;const id=crypto.randomUUID();await imageDbAction('readwrite','put',{key:currentWorkspace+':'+item.recordType+':'+item.recordId+':'+id,id,workspace:currentWorkspace,recordType:item.recordType,recordId:item.recordId,stage:item.stage==='before'||item.stage==='after'?item.stage:'unlabelled',name:String(item.name||'Restored image').slice(0,120),type:blob.type,size:blob.size,blob,createdAt:new Date().toISOString()});bytes+=blob.size;restored++}for(const job of db.deliveries)job.imageCount=(await workspaceImages()).filter(y=>y.deliveryId===job.id||y.recordType==='delivery'&&y.recordId===job.id).length;for(const trip of db.trips)trip.imageCount=(await workspaceImages()).filter(y=>y.recordId===trip.id&&y.recordType==='trip'||y.tripId===trip.id).length;for(const inspection of db.inspections)inspection.imageCount=(await workspaceImages()).filter(y=>y.recordType==='inspection'&&y.recordId===inspection.id).length;for(const maintenance of db.maintenance)maintenance.imageCount=(await workspaceImages()).filter(y=>y.recordType==='maintenance'&&y.recordId===maintenance.id).length;persist();render();notify('Backup restored with '+restored+' image(s).')}catch(err){notify('Restore failed: '+err.message)}finally{e.target.value=''}});
 function online(){byId('net').textContent=navigator.onLine?'Online · local saving active':'Offline · local saving active'}addEventListener('online',online);addEventListener('offline',online);online();
+
+/* Pointer-driven login-card tilt: the original interactive 3D feel */
+const loginCard=document.getElementById('loginScreen');
+if(loginCard && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  loginCard.addEventListener('pointermove',event=>{
+    const rect=loginCard.getBoundingClientRect();
+    const x=(event.clientX-rect.left)/rect.width;
+    const y=(event.clientY-rect.top)/rect.height;
+    const rotateY=((x-.5)*13).toFixed(2);
+    const rotateX=((.5-y)*10).toFixed(2);
+    loginCard.style.setProperty('--za-pointer-x',rotateY+'deg');
+    loginCard.style.setProperty('--za-pointer-y',rotateX+'deg');
+  });
+  loginCard.addEventListener('pointerleave',()=>{
+    loginCard.style.setProperty('--za-pointer-x','0deg');
+    loginCard.style.setProperty('--za-pointer-y','0deg');
+  });
+}
+
 if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
 render();
 try{const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||'null'),u=saved&&DEMO_USERS.find(x=>x.username===saved.username);if(u){currentUser=u;currentWorkspace=u.workspaces.includes(saved.workspace)?saved.workspace:u.defaultWorkspace;db=JSON.parse(JSON.stringify(workspaceData[currentWorkspace]||EMPTY_DB()));document.body.classList.add('logged-in');refreshSessionUI();render()}}catch(e){}
