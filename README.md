@@ -1,13 +1,47 @@
 # ZA Reports
 
-An offline-first trip and fuel reporting web application, published as a static GitHub Pages site.
+ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Included in version 0.1.0
-- GPS trip tracking using browser location permission, estimated distance and elapsed time, with an editable trip start date and time for vehicles already on the road. GPS distance capture begins when tracking is activated.
-- Manual trip entry for journeys without GPS.\n- Driver register with contact and employee ID, plus active/inactive status.\n- Vehicle register with registration, make, model and optional default driver.\n- Mandatory driver and vehicle selection for both GPS and manual trips. Driver name and registration are snapshotted into each trip and included in trip history and CSV exports.
-- Fuel purchase log in South African rand (ZAR), litres, station and optional odometer.
-- Dashboard totals and date-filtered reports.
-- CSV exports, printable reports, and JSON backup/restore.
+## Version 0.2.0 features
+
+### Fleet and trip management
+- Driver register with employee IDs, contact numbers and active/inactive status.
+- Vehicle register with registration, make, model and default driver.
+- Manual trip records and GPS trip tracking with driver and vehicle allocation.
+- GPS route points stored locally. GPS distance is an estimate and depends on device reception.
+- Unsafe vehicles are blocked from new manual trips, GPS trips and delivery dispatch until a later inspection marks them safe.
+
+### Fuel and vehicle efficiency
+- Fuel entries linked to a vehicle with mandatory odometer reading.
+- Full-tank and partial-fill classification.
+- Full-to-full fuel consumption calculation, including partial fills between full-tank readings.
+- L/100 km and fuel cost per kilometre reporting.
+- Odometer decreases break the calculation interval instead of creating negative distances.
+
+### Safety and maintenance
+- Pre-trip / post-trip checklist covering tyres, brakes, lights, mirrors, fluids, seatbelts, horn/wipers and body/safety equipment.
+- Defect and unsafe-to-operate records. A vehicle marked unsafe is blocked from new trips and delivery dispatch until a later safe inspection is recorded.
+- Maintenance and repair history with odometer, work type, supplier, cost and next service date / odometer.
+- Maintenance due and overdue indicators based on the latest recorded odometer and service schedule.
+
+### Compliance document register
+- Vehicle and driver document expiry tracking.
+- Suggested document types include licence disc, insurance, roadworthy certificate, operating permit, driver licence and Professional Driving Permit (PrDP).
+- Expired and due-within-30-days reminders in the app.
+- This is a reminder register only. It does not determine which permits or certificates are legally required for a particular vehicle, driver or operation.
+
+### Logistics operations
+- Dispatch and delivery register with unique job / waybill reference, customer, driver, vehicle, collection and destination.
+- Load description, package quantity, weight, consignor, consignee, receiver contact and loading instructions.
+- Delivery status tracking, recipient and proof-of-delivery reference.
+- Operating expense register for tolls, parking, cleaning, permits/admin, accommodation, allowances and other costs.
+- Incident and breakdown register with severity, location, description and follow-up action.
+
+### Reporting and backups
+- Dashboard, date-filtered trip/fuel reports, fuel efficiency and per-vehicle operating cost per kilometre.
+- Operating cost reports combine fuel, recorded maintenance and other recorded expenses.
+- CSV exports for trips, fuel, inspections, maintenance, documents, expenses, incidents and deliveries.
+- JSON backup and restore includes all operational records.
 - Browser-local storage and service-worker caching for offline app loading.
 
 ## Publish with GitHub Pages
@@ -17,17 +51,18 @@ An offline-first trip and fuel reporting web application, published as a static 
 4. Wait for the Pages deployment in Actions.
 5. Site URL: https://mrnova7777.github.io/ZA-Reports-System/
 
-## Data and GPS limitations
-- Records stay in the browser's local storage on this device. There is no cloud sync or multi-user access.
-- Export backups regularly. Clearing browser data can erase records.
+## Data, privacy and limitations
+- Records stay in this browser's local storage. There is no cloud sync, central database or real multi-device access.
+- Demo usernames, passwords, roles and workspace separation are client-side only. This is not secure authentication or server-enforced tenant isolation.
+- Export JSON backups regularly. Clearing browser data can erase records.
+- Do not store sensitive personal information, identity documents, medical records or confidential customer data in this demo.
 - GPS requires HTTPS and location permission. Keep the page open while tracking; device battery management may interrupt it.
-- GPS distance is an estimate and can be inaccurate with poor reception. If a trip start time is entered in the past, elapsed time includes the earlier period, but GPS route points and distance are captured only after tracking starts.
-- GPS coordinates are stored locally with GPS trips. This version does not render a street map or upload location data.
-- This is a record-keeping tool, not certified fleet tracking, tax, compliance or odometer software.
+- GPS distance can be inaccurate with poor reception. If a trip start time is entered in the past, elapsed time includes the earlier period, but GPS route points and distance are captured only after tracking starts.
+- This version does not upload route coordinates or POD attachments. A POD reference can be recorded, but the actual document/image is not stored.
+- The safety checklist is an internal operational record, not a statutory inspection or roadworthy certificate.
+- The document register is a reminder tool, not legal advice or a compliance determination. Confirm requirements for each vehicle, driver, load and service with the relevant authority.
 
 ## Demo sign-in and fleet workspaces
-
-This concept demo includes three browser-only accounts:
 
 | Role | Username | Password | Workspace access |
 |---|---|---|---|
@@ -35,17 +70,16 @@ This concept demo includes three browser-only accounts:
 | Fleet Manager | `manager` | `Manager123!` | Main Fleet |
 | Driver | `driver` | `Driver123!` | Main Fleet |
 
-The Admin can switch between the two demo workspaces. Trips, fuel entries, drivers and vehicles are stored separately for each workspace in the current browser. Existing records from the original `za-reports-v1` storage are migrated into Main Fleet the first time the updated app loads. An active GPS trip must be ended before switching workspaces or signing out.
+The Admin can switch between the two demo workspaces. Each workspace stores its records separately in this browser. Existing records from the original `za-reports-v1` storage are migrated into Main Fleet. An active GPS trip must be ended before switching workspaces or signing out.
 
-**Demo limitation:** credentials, roles and records are held client-side in browser storage. This is a project demonstration only, not secure authentication, server-enforced permissions, multi-device sync or a production multi-tenant system. Do not use real passwords or sensitive operational data.
+**Demo limitation:** credentials, roles and records are held client-side in browser storage. Do not reuse real passwords or treat the demo as a production multi-tenant fleet system.
 
-## Odometer-based fuel reporting
+## South African reference points
 
-Fuel entries are linked to a vehicle and require an odometer reading. Mark a fill-up as **Full tank** when the tank has been filled completely. The fuel-efficiency report uses consecutive full-tank readings for the same vehicle (full-to-full method), includes any partial fills between those readings, and calculates:
+The register includes common operational records, but requirements depend on the vehicle class, load, route and type of service. Useful official starting points:
 
-- Distance travelled between full-tank readings.
-- Fuel consumption in litres per 100 km.
-- Fuel cost per kilometre.
-- Number of valid calculation intervals and detected odometer decreases/resets.
+- [South African Government: Professional Driving Permit (PrDP)](https://www.gov.za/services/driving-licence/professional-driving-permit)
+- [Department of Transport: Roadworthiness](https://www.transport.gov.za/?page_id=1185)
+- [Department of Transport: National Land Transport Act and regulations](https://www.transport.gov.za/)
 
-An odometer decrease breaks the calculation interval rather than producing a negative distance. At least two valid full-tank readings are needed. Older fuel entries without a vehicle association are retained in history but are not used for per-vehicle efficiency calculations. Fuel CSV exports include vehicle, odometer and full-tank status.
+For example, the Government's PrDP guidance identifies categories of goods and passenger vehicles for which a PrDP is required, while the Department of Transport explains roadworthiness testing requirements. These rules are not universal to every vehicle in every fleet. Verify the current rules for your specific operation.
