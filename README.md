@@ -1,3 +1,10 @@
+## Version 0.3.13 Planning & Finance vertical layout
+
+- Changed every Planning & Finance panel, nested section, summary grid and form to a single full-width column at all screen sizes.
+- Stacked all input fields vertically to prevent side-by-side controls from colliding in narrow or half-screen layouts.
+- Kept wide data tables inside their own horizontal scroll areas.
+- Updated service-worker cache to `za-reports-v32`.
+
 ## Version 0.3.12 checkbox hover refinement
 
 - Prevented the general text-field hover treatment from drawing an extra outline around checkboxes.
