@@ -1,3 +1,11 @@
+## Version 0.3.5 navigation motion
+
+- Added a smooth active-tab arrival effect with a subtle animated accent underline.
+- Added short, restrained transitions when switching between dashboard sections, with a gentle stagger on content cards.
+- Added hover lift feedback for cards and improved visible keyboard focus on tabs.
+- Respects reduced-motion preferences by disabling the new animations when requested.
+- Service-worker cache updated to `za-reports-v24`.
+
 ## Version 0.3.4 futuristic glass interface
 
 - Introduced a deep navy, glass-panel visual system with translucent surfaces, soft backdrop blur, layered highlights, and restrained blue/violet ambient lighting.
