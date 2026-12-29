@@ -1059,6 +1059,166 @@ header.app-header{
   #loginScreen.auth-screen:hover{transform:none}
 }
 
+
+/* v0.3.25: animated dimensional login */
+#loginScreen.auth-screen{
+  --za-tilt-x:1.6deg;
+  --za-tilt-y:-1.2deg;
+  transform-style:preserve-3d;
+  transform:perspective(1500px) rotateX(var(--za-tilt-x)) rotateY(var(--za-tilt-y)) translateZ(0);
+  animation:za-card-arrive 1.05s cubic-bezier(.18,.78,.22,1) both,za-card-breathe 8s ease-in-out 1.1s infinite;
+  will-change:transform;
+}
+#loginScreen.auth-screen::before{
+  background-size:220% 100%;
+  animation:za-edge-light 5s ease-in-out infinite;
+}
+#loginScreen .auth-brand{
+  position:relative;
+  isolation:isolate;
+}
+#loginScreen .auth-brand::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:-10px;
+  top:50%;
+  width:100px;
+  height:100px;
+  border:1px solid rgba(125,205,235,.30);
+  border-left-color:rgba(125,205,235,.82);
+  border-right-color:rgba(125,205,235,.10);
+  border-radius:50%;
+  transform:translateY(-50%) rotateX(68deg) rotateZ(0deg);
+  box-shadow:0 0 18px rgba(76,183,222,.12),inset 0 0 12px rgba(76,183,222,.08);
+  animation:za-orbit-spin 9s linear infinite;
+  pointer-events:none;
+}
+#loginScreen .auth-brand .brand-mark{
+  position:relative;
+  z-index:1;
+  transform-style:preserve-3d;
+  animation:za-emblem-float 5s ease-in-out 1s infinite;
+  will-change:transform,filter;
+}
+#loginScreen .auth-brand-copy{position:relative;z-index:1}
+#loginScreen .auth-brand h1 span{
+  background-size:220% 100%;
+  animation:za-wordmark-shine 6s ease-in-out infinite;
+}
+#loginScreen .auth-status-dot{
+  animation:za-status-pulse 2.4s ease-in-out infinite;
+}
+#loginScreen .auth-capabilities>div{
+  animation:za-panel-arrive .7s cubic-bezier(.2,.8,.2,1) both;
+}
+#loginScreen .auth-capabilities>div:nth-child(1){animation-delay:.32s}
+#loginScreen .auth-capabilities>div:nth-child(2){animation-delay:.46s}
+#loginScreen .auth-capabilities>div:nth-child(3){animation-delay:.60s}
+#loginScreen .auth-capabilities>div{
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  transform-style:preserve-3d;
+}
+#loginScreen .auth-capabilities>div:hover{
+  transform:translateY(-4px) rotateX(2deg) translateZ(8px);
+  border-color:rgba(121,195,226,.52);
+  box-shadow:0 12px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08);
+}
+#loginScreen .auth-submit{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  transition:transform .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+#loginScreen .auth-submit::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-60%;
+  left:-45%;
+  width:28%;
+  height:220%;
+  transform:translateX(-180%) rotate(22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);
+  animation:za-button-sheen 5.5s ease-in-out 1.8s infinite;
+  pointer-events:none;
+}
+#loginScreen .auth-submit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 30px rgba(69,192,167,.25),inset 0 1px 0 rgba(255,255,255,.6);
+  filter:saturate(1.08);
+}
+#loginScreen .auth-submit:active{transform:translateY(0) scale(.99)}
+@keyframes za-card-arrive{
+  0%{opacity:0;transform:perspective(1500px) rotateX(13deg) rotateY(-5deg) translateY(42px) translateZ(-110px) scale(.94);filter:blur(7px)}
+  70%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:perspective(1500px) rotateX(var(--za-tilt-x)) rotateY(var(--za-tilt-y)) translateY(0) translateZ(0);filter:blur(0)}
+}
+@keyframes za-card-breathe{
+  0%,100%{box-shadow:0 58px 85px -34px rgba(0,0,0,.9),0 28px 48px rgba(0,0,0,.56),0 5px 0 rgba(119,177,211,.24),0 0 0 1px rgba(181,220,244,.12),inset 0 2px 0 rgba(255,255,255,.23),inset 0 -3px 0 rgba(3,12,24,.66)}
+  50%{box-shadow:0 64px 92px -34px rgba(0,0,0,.92),0 31px 54px rgba(0,0,0,.58),0 5px 0 rgba(119,177,211,.32),0 0 26px rgba(86,177,222,.10),inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(3,12,24,.66)}
+}
+@keyframes za-edge-light{
+  0%,100%{background-position:0% 50%;opacity:.82}
+  50%{background-position:100% 50%;opacity:1}
+}
+@keyframes za-orbit-spin{
+  from{transform:translateY(-50%) rotateX(68deg) rotateZ(0deg)}
+  to{transform:translateY(-50%) rotateX(68deg) rotateZ(360deg)}
+}
+@keyframes za-emblem-float{
+  0%,100%{transform:perspective(520px) rotateY(-10deg) rotateX(5deg) translateY(0) translateZ(28px)}
+  25%{transform:perspective(520px) rotateY(4deg) rotateX(-3deg) translateY(-5px) translateZ(34px)}
+  50%{transform:perspective(520px) rotateY(11deg) rotateX(4deg) translateY(-2px) translateZ(30px)}
+  75%{transform:perspective(520px) rotateY(-3deg) rotateX(8deg) translateY(-6px) translateZ(35px)}
+}
+@keyframes za-wordmark-shine{
+  0%,18%{background-position:0% 50%}
+  55%,100%{background-position:100% 50%}
+}
+@keyframes za-status-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(101,217,181,.32),0 0 12px #65d9b5}
+  50%{box-shadow:0 0 0 7px rgba(101,217,181,0),0 0 18px #65d9b5}
+}
+@keyframes za-panel-arrive{
+  from{opacity:0;transform:translateY(15px) rotateX(8deg)}
+  to{opacity:1;transform:translateY(0) rotateX(0)}
+}
+@keyframes za-button-sheen{
+  0%,35%{transform:translateX(-180%) rotate(22deg)}
+  65%,100%{transform:translateX(560%) rotate(22deg)}
+}
+@media(max-width:700px){
+  #loginScreen.auth-screen{animation:za-card-arrive-mobile .85s cubic-bezier(.18,.78,.22,1) both}
+  #loginScreen .auth-brand::before{width:82px;height:82px;left:-9px}
+  #loginScreen .auth-brand .brand-mark{animation:za-emblem-float-mobile 6s ease-in-out 1s infinite}
+}
+@keyframes za-card-arrive-mobile{
+  from{opacity:0;transform:perspective(1200px) rotateX(9deg) translateY(28px) scale(.97);filter:blur(5px)}
+  to{opacity:1;transform:perspective(1200px) rotateX(1deg) translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes za-emblem-float-mobile{
+  0%,100%{transform:perspective(420px) rotateY(-5deg) rotateX(3deg) translateY(0)}
+  50%{transform:perspective(420px) rotateY(7deg) rotateX(-2deg) translateY(-4px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #loginScreen.auth-screen,
+  #loginScreen.auth-screen::before,
+  #loginScreen .auth-brand::before,
+  #loginScreen .auth-brand .brand-mark,
+  #loginScreen .auth-brand h1 span,
+  #loginScreen .auth-status-dot,
+  #loginScreen .auth-capabilities>div,
+  #loginScreen .auth-submit::before{
+    animation:none!important;
+    transition:none!important;
+    will-change:auto;
+  }
+  #loginScreen.auth-screen{transform:none!important;filter:none!important}
+  #loginScreen.auth-screen:hover{transform:none!important}
+  #loginScreen .auth-brand .brand-mark{transform:none!important}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
@@ -1583,4 +1743,35 @@ if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('lo
 render();
 try{const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||'null'),u=saved&&DEMO_USERS.find(x=>x.username===saved.username);if(u){currentUser=u;currentWorkspace=u.workspaces.includes(saved.workspace)?saved.workspace:u.defaultWorkspace;db=JSON.parse(JSON.stringify(workspaceData[currentWorkspace]||EMPTY_DB()));document.body.classList.add('logged-in');refreshSessionUI();render()}}catch(e){}
 })();
+
+/* Pointer-driven 3D tilt for the login card. Disabled on touch/reduced-motion devices. */
+(()=>{
+  const card=document.getElementById('loginScreen');
+  if(!card||!window.matchMedia('(hover:hover) and (pointer:fine)').matches||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  let frame=0,lastEvent=null;
+  const reset=()=>{
+    card.style.setProperty('--za-tilt-x','1.6deg');
+    card.style.setProperty('--za-tilt-y','-1.2deg');
+  };
+  card.addEventListener('pointermove',event=>{
+    lastEvent=event;
+    if(frame)return;
+    frame=requestAnimationFrame(()=>{
+      frame=0;
+      if(!lastEvent)return;
+      const rect=card.getBoundingClientRect();
+      if(!rect.width||!rect.height)return;
+      const x=Math.max(-1,Math.min(1,((lastEvent.clientX-rect.left)/rect.width-.5)*2));
+      const y=Math.max(-1,Math.min(1,((lastEvent.clientY-rect.top)/rect.height-.5)*2));
+      card.style.setProperty('--za-tilt-x',(1.6-y*3.8).toFixed(2)+'deg');
+      card.style.setProperty('--za-tilt-y',(x*5.2).toFixed(2)+'deg');
+    });
+  },{passive:true});
+  card.addEventListener('pointerleave',()=>{
+    lastEvent=null;
+    if(frame){cancelAnimationFrame(frame);frame=0;}
+    reset();
+  },{passive:true});
+})();
+
 </script></body></html>
