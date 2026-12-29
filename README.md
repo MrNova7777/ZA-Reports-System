@@ -1,3 +1,9 @@
+## Version 0.3.2 dropdown refinement
+
+- Refined all native select controls with consistent dark surfaces, clearer dropdown indicators, improved spacing, readable option lists, and matching hover, focus, and disabled states.
+- Applied the same styling to the workspace selector and retained native select behaviour for accessibility and keyboard interaction.
+- Service-worker cache updated to `za-reports-v21`.
+
 # ZA Reports
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
