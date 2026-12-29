@@ -2,7 +2,16 @@
 
 ZA Reports is an offline-first fleet trip, fuel and logistics record-keeping web app published through GitHub Pages.
 
-## Version 0.2.9 features
+## Version 0.3.0 features
+
+### Manual trip locations and distance
+- Trip tracker now captures a starting location and destination.
+- Choose automatic GPS distance tracking or manual location-to-location distance entry.
+- Manual mode supports trips where GPS is unavailable or a route distance is already known; trip duration and odometer capture remain available.
+- Trip exports retain the entered locations, distance and distance source.
+- Manual distance should be the actual route/road distance, not straight-line distance.
+
+## Version 0.3.0 features
 
 ### Trip breakdown reporting
 - Manual and GPS trips can record whether a breakdown occurred.
