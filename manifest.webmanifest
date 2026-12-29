@@ -1,0 +1,11 @@
+{
+  "name": "ZA Reports",
+  "short_name": "ZA Reports",
+  "description": "Offline-first trip and fuel reporting",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "icons": []
+}
