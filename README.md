@@ -1,3 +1,10 @@
+## Version 0.3.4 futuristic glass interface
+
+- Introduced a deep navy, glass-panel visual system with translucent surfaces, soft backdrop blur, layered highlights, and restrained blue/violet ambient lighting.
+- Refined navigation, buttons, form controls, metrics, status pills, tables, dialogs, and the sign-in panel to match the new futuristic fleet-console aesthetic.
+- Kept dark input surfaces and high-contrast text for readability; respects reduced-transparency and reduced-motion preferences.
+- Service-worker cache updated to `za-reports-v23`.
+
 ## Version 0.3.3 border refinement
 
 - Unified border treatment across cards, forms, buttons, tabs, tables, dialogs, and supporting panels.
