@@ -1,3 +1,10 @@
+## Version 0.3.10 responsive Planning & Finance layout
+
+- Fixed half-screen and tablet-width layout by stacking the Planning & Finance two-column panels before they become cramped.
+- Constrained planning cards and grid children to their available width so tables cannot force neighbouring panels to overlap.
+- Kept wide tables horizontally scrollable inside their own cards; compacted planning forms on narrow screens.
+- Updated service-worker cache to `za-reports-v29`.
+
 ## Version 0.3.9 unified button palette
 
 - Recoloured all standard action buttons to a restrained slate-glass finish.
