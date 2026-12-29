@@ -1482,14 +1482,23 @@ header.app-header{
 }
 
 
-/* v0.3.31: restrained single-pass laser tracing each letter outline */
-#loginScreen .auth-brand h1{color:#eaf3fa!important;-webkit-text-fill-color:#eaf3fa!important;-webkit-text-stroke:0!important;text-shadow:0 1px 1px rgba(0,0,0,.6)!important}
-#loginScreen .auth-brand h1 .za-strobe-za,#loginScreen .auth-brand h1 .za-strobe-reports{position:relative;display:inline-block;isolation:isolate;color:#eaf3fa!important;-webkit-text-fill-color:#eaf3fa!important;-webkit-text-stroke:0!important;text-shadow:0 1px 1px rgba(0,0,0,.6)!important}
-#loginScreen .auth-brand h1 .za-laser-trace{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#loginScreen .auth-brand h1 .za-laser-trace text{fill:none;stroke:#77efff;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:12 700;stroke-dashoffset:0;filter:drop-shadow(0 0 2px #6deeff);animation:za-single-laser 3.8s linear infinite;vector-effect:non-scaling-stroke}
-#loginScreen .auth-brand h1 .za-strobe-reports .za-laser-trace text{stroke:#8bffe0;animation-delay:-1.9s}
-@keyframes za-single-laser{to{stroke-dashoffset:-700}}
-@media(prefers-reduced-motion:reduce){#loginScreen .auth-brand h1 .za-laser-trace text{animation:none!important;stroke-dasharray:0 700;stroke-dashoffset:0}}
+/* v0.3.32: aligned laser lettering, slower movement, and restored pointer-driven 3D card */
+#loginScreen .auth-brand h1{color:#eaf3fa!important;-webkit-text-fill-color:#eaf3fa!important;-webkit-text-stroke:.4px rgba(164,211,238,.68)!important;text-shadow:0 1px 1px rgba(0,0,0,.72),0 2px 0 rgba(40,65,88,.5),0 5px 15px rgba(0,0,0,.34)!important;letter-spacing:-.8px}
+#loginScreen .auth-brand h1 .za-strobe-za,#loginScreen .auth-brand h1 .za-strobe-reports{position:relative;display:inline-block;isolation:isolate;color:#eaf3fa!important;-webkit-text-fill-color:#eaf3fa!important;-webkit-text-stroke:.4px rgba(164,211,238,.68)!important;text-shadow:0 1px 1px rgba(0,0,0,.72),0 2px 0 rgba(40,65,88,.5),0 5px 15px rgba(0,0,0,.34)!important}
+#loginScreen .auth-brand h1 .za-laser-trace{position:absolute;inset:-1px 0 0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#loginScreen .auth-brand h1 .za-laser-trace text{fill:none;stroke:#8ceeff;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:20 900;stroke-dashoffset:0;filter:drop-shadow(0 0 2px rgba(92,225,255,.95)) drop-shadow(0 0 6px rgba(58,190,255,.45));animation:za-single-laser 9s linear infinite;vector-effect:non-scaling-stroke}
+#loginScreen .auth-brand h1 .za-strobe-reports .za-laser-trace text{stroke:#9dffe2;filter:drop-shadow(0 0 2px rgba(116,255,218,.95)) drop-shadow(0 0 6px rgba(58,220,180,.4));animation-delay:-4.5s}
+@keyframes za-single-laser{to{stroke-dashoffset:-900}}
+/* The card's transform must include the live pointer angles. Never flatten it on desktop. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #loginScreen.auth-screen{transform:perspective(1250px) rotateX(var(--za-pointer-y,0deg)) rotateY(var(--za-pointer-x,0deg))!important;transform-style:preserve-3d!important;will-change:transform}
+  #loginScreen.auth-screen:hover{transform:perspective(1250px) rotateX(var(--za-pointer-y,0deg)) rotateY(var(--za-pointer-x,0deg)) translateY(-3px)!important}
+}
+@media(max-width:700px){#loginScreen.auth-screen{transform:none!important;transform-style:flat!important}}
+@media(prefers-reduced-motion:reduce){
+  #loginScreen .auth-brand h1 .za-laser-trace text{animation:none!important;stroke-dasharray:0 900;stroke-dashoffset:0}
+  #loginScreen.auth-screen{transform:none!important;transform-style:flat!important;will-change:auto!important}
+}
 
 </style>
 </head>
