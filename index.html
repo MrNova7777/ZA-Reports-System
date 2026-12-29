@@ -217,6 +217,129 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
   .card,button,.button,input,textarea,select{transition:none}
 }
 
+
+/* v0.3.4: futuristic dark glass interface */
+:root{
+  --glass-bg:rgba(17,29,48,.72);
+  --glass-bg-strong:rgba(13,24,41,.88);
+  --glass-edge:rgba(139,190,226,.22);
+  --glass-edge-bright:rgba(111,190,235,.48);
+  --glass-glow:rgba(59,145,210,.13);
+  --glass-text:#edf6ff;
+  --glass-muted:#9db1c9;
+}
+html{background:#070d18}
+body{
+  color:var(--glass-text);
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(37,115,158,.22),transparent 36%),
+    radial-gradient(ellipse at 88% 18%,rgba(89,67,160,.20),transparent 34%),
+    radial-gradient(ellipse at 52% 100%,rgba(27,105,113,.12),transparent 42%),
+    linear-gradient(145deg,#080f1c 0%,#0b1424 48%,#080e1a 100%);
+  background-attachment:fixed;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.2;
+  background-image:linear-gradient(rgba(145,190,226,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(145,190,226,.045) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+header{padding-top:30px}
+.brand-mark{filter:drop-shadow(0 0 13px rgba(84,190,226,.28)) drop-shadow(0 5px 12px #0008)}
+.brand-copy h1{
+  background:linear-gradient(100deg,#f4f9ff 4%,#a8d8f7 48%,#9a9bf2 78%,#70e2d0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px rgba(83,169,221,.13));
+}
+header p,.muted,.hint,.label,label{color:var(--glass-muted)}
+.card,.auth-screen{
+  background:linear-gradient(145deg,rgba(25,43,67,.78),rgba(12,23,40,.78));
+  border:1px solid var(--glass-edge);
+  border-radius:19px;
+  box-shadow:0 16px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(231,246,255,.09),0 0 26px rgba(54,133,188,.045);
+  -webkit-backdrop-filter:blur(18px) saturate(135%);
+  backdrop-filter:blur(18px) saturate(135%);
+}
+.card:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(125deg,rgba(177,220,255,.055),transparent 28%,transparent 72%,rgba(134,135,231,.035));
+}
+.card:hover{
+  border-color:rgba(112,177,220,.34);
+  box-shadow:0 18px 42px rgba(0,0,0,.31),inset 0 1px 0 rgba(231,246,255,.11),0 0 30px rgba(54,133,188,.075);
+}
+.tabs{
+  background:rgba(8,17,31,.68);
+  border:1px solid rgba(121,170,211,.2);
+  border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 34px rgba(0,0,0,.25);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.tabs button{color:#9eb3ca}
+.tabs button.active{
+  color:#e9f7ff;
+  background:linear-gradient(135deg,rgba(49,119,159,.48),rgba(76,75,143,.42));
+  border-color:rgba(122,192,231,.52);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 20px rgba(62,156,207,.13);
+}
+button,.button{
+  background:linear-gradient(145deg,rgba(35,56,81,.92),rgba(19,34,54,.96));
+  border-color:rgba(125,164,199,.29);
+  color:#e5f0fb;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 5px 13px rgba(0,0,0,.19);
+}
+button:hover:not(:disabled),.button:hover{
+  border-color:rgba(122,194,235,.58);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 0 18px rgba(67,157,209,.12),0 7px 17px rgba(0,0,0,.22);
+}
+button.primary{
+  color:#061d25;
+  background:linear-gradient(120deg,#7ce6d0,#75c9f2 58%,#aaa2f5);
+  border-color:rgba(175,232,255,.72);
+  box-shadow:0 5px 18px rgba(75,184,204,.2),inset 0 1px 0 rgba(255,255,255,.6);
+}
+button.danger{background:linear-gradient(145deg,rgba(105,47,66,.88),rgba(58,29,45,.94));border-color:rgba(231,133,157,.38)}
+input,textarea,select{
+  background:linear-gradient(145deg,rgba(9,19,34,.94),rgba(17,31,50,.94));
+  border-color:rgba(122,162,198,.31);
+  color:#edf6ff;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.22),0 1px 0 rgba(255,255,255,.035);
+}
+input:hover,textarea:hover,select:hover{background:linear-gradient(145deg,rgba(14,27,45,.98),rgba(22,40,62,.98));border-color:rgba(122,190,229,.48)}
+input:focus,textarea:focus,select:focus{background:rgba(16,34,54,.98);border-color:#82c9f1;box-shadow:0 0 0 3px rgba(76,170,222,.15),0 0 19px rgba(76,170,222,.09),inset 0 2px 8px rgba(0,0,0,.2)}
+select option,select optgroup{background:#111f33;color:#edf6ff}
+.status,.pill{
+  background:rgba(25,91,81,.22);
+  border-color:rgba(87,209,174,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 16px rgba(69,199,164,.06);
+}
+.live{
+  background:linear-gradient(135deg,rgba(22,82,72,.35),rgba(13,38,43,.62));
+  border-color:rgba(88,206,173,.34);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.map{background:rgba(13,25,42,.56);border-color:rgba(113,166,207,.4)}
+.metric{color:#f1f8ff;text-shadow:0 0 20px rgba(105,178,225,.12);font-variant-numeric:tabular-nums}
+table th{color:#a9bfd5}
+table td{color:#e0ebf7}
+table tbody tr:hover{background:rgba(108,174,219,.07)}
+.auth-screen{background:linear-gradient(145deg,rgba(24,43,68,.86),rgba(10,21,38,.88));box-shadow:0 24px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1),0 0 45px rgba(68,133,190,.1)}
+.auth-screen .demo-accounts{background:rgba(7,17,30,.4);border-color:rgba(130,175,211,.2)}
+.session-panel select{background-color:rgba(12,24,40,.92)}
+.toast{background:linear-gradient(120deg,#baf8e9,#c9eaff);color:#09232b;box-shadow:0 10px 35px rgba(0,0,0,.35)}
+dialog{background:rgba(15,28,46,.96)!important;border-color:rgba(130,185,222,.38)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+footer{color:#8198b2}
+@media(max-width:760px){
+  .card,.auth-screen{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+}
+@media(prefers-reduced-transparency:reduce){
+  .card,.auth-screen,.tabs,dialog{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,button,.button{transition:none}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen"><div class="brand" style="margin-bottom:20px"><img class="brand-mark" src="./logo.svg" alt="" width="54" height="54"><div class="brand-copy"><h1>ZA Reports</h1><p>Fleet workspace demonstration</p></div></div><h2>Sign in</h2><p class="hint">Use one of the demonstration accounts below. Each account opens its own role and permitted fleet workspace.</p><form id="loginForm"><div class="field"><label for="loginUser">Username</label><input id="loginUser" autocomplete="username" required></div><div class="field"><label for="loginPass">Password</label><input id="loginPass" type="password" autocomplete="current-password" required></div><button class="primary" type="submit" style="width:100%;margin-top:8px">Sign in</button><p id="loginError" class="hint" role="alert"></p></form><div class="demo-accounts"><strong>Demo accounts</strong><br>Admin: <code>admin</code> / <code>Admin123!</code><br>Fleet Manager: <code>manager</code> / <code>Manager123!</code><br>Driver: <code>driver</code> / <code>Driver123!</code><br><br>Demonstration only. Credentials and permissions are stored in this browser and are not secure production authentication.</div></section>
@@ -335,7 +458,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
 <article class="card"><h2>Customer invoicing &amp; payments</h2><form id="invoiceForm" class="form"><div class="field"><label>Invoice number</label><input id="invoiceNumber" required maxlength="50"></div><div class="field"><label>Customer</label><select id="invoiceCustomer" required><option value="">Select customer</option></select></div><div class="field"><label>Invoice date</label><input id="invoiceDate" type="date" required></div><div class="field"><label>Due date</label><input id="invoiceDue" type="date"></div><div class="field"><label>Description</label><input id="invoiceDescription" required maxlength="180"></div><div class="field"><label>Amount (R)</label><input id="invoiceAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>Paid (R)</label><input id="invoicePaid" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Status</label><select id="invoiceStatus"><option>Draft</option><option>Sent</option><option>Part-paid</option><option>Paid</option><option>Overdue</option></select></div><div class="field full"><button class="primary">Save invoice</button></div></form><div id="invoiceTable" class="table"></div></article>
 <article class="card"><h2>Monthly maintenance &amp; operating cost trends</h2><div id="costTrendTable" class="table"></div></article>
 <article class="card"><div class="row"><h2>Fleet profitability snapshot</h2><button type="button" id="growthCsv">Export planning data CSV</button></div><p class="hint">Indicative view from invoices, fuel, maintenance and operating expenses recorded in this workspace. Excludes VAT treatment, depreciation, payroll, finance costs and unrecorded expenses. Not an accounting statement.</p><div class="grid"><div class="card"><div class="label">Invoice revenue</div><div class="metric" id="profitRevenue">R0.00</div></div><div class="card"><div class="label">Recorded fleet costs</div><div class="metric" id="profitCosts">R0.00</div></div><div class="card"><div class="label">Indicative contribution</div><div class="metric" id="profitContribution">R0.00</div></div><div class="card"><div class="label">Unpaid balance</div><div class="metric" id="profitUnpaid">R0.00</div></div></div></article>
-</section></main><footer>ZA Reports v0.3.3 · Offline-first record keeping. Export backups regularly. Data is not synced between devices.</footer><div id="toast" class="toast hidden"></div><dialog id="podImageDialog" style="max-width:min(900px,94vw);width:100%;max-height:85vh;background:#142136;color:#edf3fb;border:1px solid #40536b;border-radius:14px;padding:18px"><div class="row"><h2>Proof-of-delivery images</h2><button type="button" id="closePodImages">Close</button></div><div id="podImageContent"></div></dialog>
+</section></main><footer>ZA Reports v0.3.4 · Offline-first record keeping. Export backups regularly. Data is not synced between devices.</footer><div id="toast" class="toast hidden"></div><dialog id="podImageDialog" style="max-width:min(900px,94vw);width:100%;max-height:85vh;background:#142136;color:#edf3fb;border:1px solid #40536b;border-radius:14px;padding:18px"><div class="row"><h2>Proof-of-delivery images</h2><button type="button" id="closePodImages">Close</button></div><div id="podImageContent"></div></dialog>
 <script>
 (()=>{
 'use strict';
