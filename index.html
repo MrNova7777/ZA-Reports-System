@@ -2105,12 +2105,29 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 </section></main><footer>ZA Reports v0.3.18 · Offline-first record keeping. Export backups regularly. Data is not synced between devices.</footer><div id="toast" class="toast hidden"></div><dialog id="podImageDialog" style="max-width:min(900px,94vw);width:100%;max-height:85vh;background:#142136;color:#edf3fb;border:1px solid #40536b;border-radius:14px;padding:18px"><div class="row"><h2>Proof-of-delivery images</h2><button type="button" id="closePodImages">Close</button></div><div id="podImageContent"></div></dialog>
 
 <!-- Transparent Three.js Earth background. Original Earth/cloud texture URLs and material maps are retained. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.128.0/three.min.js"></script>
 <script>
-(()=>{
+(()=> {
   'use strict';
+  const sources=[
+    'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.128.0/three.min.js',
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+    'https://unpkg.com/three@0.128.0/build/three.min.js'
+  ];
+  const loadThree=(index=0)=>{
+    if(window.THREE){start();return;}
+    if(index>=sources.length){
+      console.error('ZA Reports Earth background: all Three.js sources failed to load.');
+      return;
+    }
+    const script=document.createElement('script');
+    script.src=sources[index];
+    script.async=true;
+    script.onload=()=>window.THREE?start():loadThree(index+1);
+    script.onerror=()=>loadThree(index+1);
+    document.head.appendChild(script);
+  };
   const start=()=>{
-    if(!window.THREE)return;
+
     const canvas=document.createElement('canvas');
     canvas.id='za-earth-background';
     canvas.setAttribute('aria-hidden','true');
@@ -2178,8 +2195,8 @@ body>header,body>main,body>footer{position:relative;z-index:2}
       if(frame)cancelAnimationFrame(frame);
     }
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
-  else start();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>loadThree(),{once:true});
+  else loadThree();
 })();
 
 </script>
