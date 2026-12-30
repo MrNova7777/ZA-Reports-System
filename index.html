@@ -1887,8 +1887,8 @@ body{
 
 #za-earth-background{
   position:fixed;inset:0;width:100%;height:100%;
-  display:block;z-index:0;pointer-events:none;
-  opacity:.82;
+  display:block;z-index:1;pointer-events:none;
+  opacity:.92;
 }
 #loginScreen,body>header,body>main,body>footer{
   position:relative;z-index:1;
@@ -1902,9 +1902,9 @@ body{
 
 
 /* v0.4.9: fine pinprick stars on the login backdrop */
-#za-login-stars{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;opacity:.82}
-#loginScreen.auth-screen{position:relative;z-index:2}
-body>header,body>main,body>footer{position:relative;z-index:2}
+#za-login-stars{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2;pointer-events:none;opacity:.82}
+#loginScreen.auth-screen{position:relative;z-index:3}
+body>header,body>main,body>footer{position:relative;z-index:3}
 @media(prefers-reduced-motion:reduce){#za-login-stars{opacity:.65}}
 @media print{#za-login-stars{display:none!important}}
 
