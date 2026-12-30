@@ -1,3 +1,10 @@
+## Version 0.4.4 folder page-turn animation
+
+- Increased contrast and weight of all seven folder labels for clear readability.
+- Changed folder extraction and return motion to a perspective page-turn, rotating around the folder's left edge as it pulls out and slides back into its drawer.
+- Preserved the two-drawer cabinet, existing section navigation and login-card animation.
+- Updated the service-worker cache to `za-reports-v58`.
+
 ## Version 0.4.3 two-drawer filing cabinet navigation
 
 - Replaced the flat navigation strip with one centred, two-drawer filing cabinet.
