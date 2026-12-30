@@ -1710,6 +1710,65 @@ nav.tabs.cabinet .drawer .files button.file-tab.active{
   color:#12382f!important;
   -webkit-text-fill-color:#12382f!important;
 }
+
+/* v0.4.6: drawers slide open first, then folders emerge */
+nav.tabs.cabinet .drawer{
+  transform:translate3d(0,0,0);
+  transform-origin:50% 50%;
+  transition:
+    transform .48s cubic-bezier(.2,.78,.25,1),
+    filter .35s ease,
+    box-shadow .35s ease;
+  will-change:transform;
+}
+nav.tabs.cabinet:hover .drawer,
+nav.tabs.cabinet:focus-within .drawer{
+  transform:translate3d(0,0,42px);
+}
+nav.tabs.cabinet:hover .drawer-operations,
+nav.tabs.cabinet:focus-within .drawer-operations{
+  transition-delay:0s;
+}
+nav.tabs.cabinet:hover .drawer-management,
+nav.tabs.cabinet:focus-within .drawer-management{
+  transform:translate3d(0,0,54px);
+  transition-delay:.1s;
+}
+nav.tabs.cabinet .files{
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(62px);
+  transition:
+    transform .52s cubic-bezier(.18,.82,.22,1),
+    opacity .25s ease;
+  transition-delay:0s;
+}
+nav.tabs.cabinet:hover .files,
+nav.tabs.cabinet:focus-within .files{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+  transition-delay:.48s;
+}
+nav.tabs.cabinet:hover .file-tab,
+nav.tabs.cabinet:focus-within .file-tab{
+  transition-delay:.48s;
+}
+@media(hover:none){
+  nav.tabs.cabinet .drawer,
+  nav.tabs.cabinet .drawer-operations,
+  nav.tabs.cabinet .drawer-management{
+    transform:none;
+    transition-delay:0s;
+  }
+  nav.tabs.cabinet .files{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+    transition-delay:0s;
+  }
+  nav.tabs.cabinet .file-tab{transition-delay:0s}
+}
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
