@@ -1572,86 +1572,126 @@ nav.tabs.is-transitioning button[data-tab]{cursor:wait}
   nav.tabs button[data-tab],nav.tabs button[data-tab].drawer-closing,nav.tabs button[data-tab].drawer-pulling{animation:none!important;transition:none!important;transform:none!important}
 }
 
-/* v0.4.2: centered cabinet, folders revealed on hover */
-nav.tabs{
-  width:min(100%,860px);min-height:238px;margin:34px auto 28px;padding:91px 24px 24px;
-  display:flex;align-items:flex-end;justify-content:center;gap:8px;flex-wrap:nowrap;
+/* v0.4.3: physical two-drawer filing cabinet with seven interactive folders */
+nav.tabs.cabinet{
+  width:min(100%,760px);height:330px;margin:38px auto 30px;padding:43px 20px 18px;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:10px;
   position:relative;isolation:isolate;overflow:visible;
-  border:2px solid #526b84;border-radius:17px 17px 23px 23px;
-  background:
-    linear-gradient(180deg,transparent 0 54%,#20364e 54.5%,#17283d 100%),
-    linear-gradient(145deg,#344d68,#1b2e45 48%,#101d2e);
-  box-shadow:inset 0 3px 0 #e4f3ff24,inset 0 -13px 22px #07111f99,0 20px 38px #02091480;
-  perspective:1250px;transform-style:preserve-3d;
+  border:2px solid #080f19;border-radius:12px 12px 18px 18px;
+  background:linear-gradient(145deg,#3b4a5c 0%,#202d3d 36%,#111b29 100%);
+  box-shadow:inset 0 2px 0 #ffffff20,inset 0 -12px 22px #050a12a8,0 24px 48px #020711a6;
+  perspective:1400px;transform-style:preserve-3d;
 }
-nav.tabs::before{
-  content:"";position:absolute;left:14px;right:14px;top:13px;height:27px;border-radius:8px;
-  background:linear-gradient(180deg,#7189a2,#3a526d 55%,#263d56);
-  border:1px solid #8ba1b855;box-shadow:inset 0 2px 0 #ffffff35,0 5px 9px #050d18a6;
-  pointer-events:none;
+.cabinet-brand{
+  position:absolute;top:11px;left:22px;right:22px;height:23px;
+  display:flex;align-items:center;justify-content:space-between;
+  color:#aebed0;font-size:9px;font-weight:850;letter-spacing:2px;
+  text-shadow:0 1px 2px #000;
 }
-nav.tabs::after{
-  content:"";position:absolute;left:50%;top:20px;transform:translateX(-50%);
-  width:88px;height:10px;border-radius:8px;
-  background:linear-gradient(180deg,#0c1725,#617d99);
-  border:1px solid #8ba4bb77;box-shadow:inset 0 2px 3px #000b,0 1px 0 #ffffff25;
-  pointer-events:none;
+.cabinet-brand span:last-child{font-size:8px;letter-spacing:1.4px;color:#71859a}
+.cabinet .drawer{
+  position:relative;flex:1 1 0;min-height:0;width:100%;margin:0 auto;
+  border:2px solid #080e16;border-radius:5px;
+  background:linear-gradient(135deg,#657487 0%,#3a4a5d 36%,#202d3c 100%);
+  box-shadow:inset 0 2px 0 #ffffff28,inset 0 -8px 14px #07111d99,0 4px 7px #02071188;
+  transition:filter .35s ease,box-shadow .35s ease;
+  transform-style:preserve-3d;z-index:1;
 }
-nav.tabs button[data-tab]{
-  z-index:2;position:relative;flex:1 1 0;min-width:0;min-height:88px;
-  padding:13px 7px 16px;border:1px solid #8da6bd;border-bottom:0;border-radius:9px 9px 0 0;
-  color:#e5f0fa;font-size:12px;line-height:1.2;white-space:normal;
-  background:linear-gradient(180deg,#a9bfd2 0%,#6d88a2 10%,#3b5875 100%);
-  box-shadow:inset 0 2px 0 #ffffff55,inset 0 -7px 12px #10243a88,3px 0 5px #050d1877;
-  transform:translate3d(0,67px,-28px) rotateX(-9deg) scale(.94);
-  transform-origin:50% 100%;opacity:.35;
-  transition:transform .58s cubic-bezier(.18,.82,.22,1),opacity .32s ease,filter .32s ease,box-shadow .32s ease;
+.cabinet .drawer:hover{filter:brightness(1.08);box-shadow:inset 0 2px 0 #ffffff35,inset 0 -8px 14px #07111d99,0 8px 15px #02071199}
+.cabinet .wrapper{
+  position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+  width:104px;margin:0;z-index:1;pointer-events:none;
 }
-nav.tabs button[data-tab]::after{
-  content:"";position:absolute;left:50%;bottom:7px;width:25px;height:4px;
-  transform:translateX(-50%);border-radius:5px;background:#c8d9e8;
-  box-shadow:0 1px 3px #06111f99;
+.cabinet .wrapper label{
+  display:block;width:100%;height:24px;margin:0 auto 13px;padding:4px 3px;
+  border:1px solid #aebdca;border-radius:3px;
+  background:linear-gradient(180deg,#a8b5c1,#68798a);
+  color:#152334;text-align:center;font-size:9px;font-weight:900;letter-spacing:1.4px;
+  box-shadow:inset 0 1px 3px #fff8,inset 0 -2px 4px #17243466,0 2px 4px #0008;
 }
-nav.tabs:hover button[data-tab],nav.tabs:focus-within button[data-tab]{
-  transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1;filter:none;
+.cabinet .handle{
+  display:block;position:relative;width:100%;height:8px;border:1px solid #172230;border-radius:5px;
+  background:linear-gradient(180deg,#e4e9ed 0%,#8796a5 45%,#465565 100%);
+  box-shadow:0 2px 5px #000b,inset 0 1px 1px #fff;
 }
-nav.tabs button[data-tab]:hover:not(.active){
-  transform:translate3d(0,-9px,24px) rotateX(-3deg) scale(1.025);
-  color:#fff;border-color:#d1e7f8;filter:brightness(1.12);
+.cabinet .files{
+  position:absolute;left:12px;right:12px;bottom:calc(100% + 2px);
+  height:79px;display:flex;align-items:flex-end;justify-content:center;gap:7px;
+  padding:0 2px;z-index:4;opacity:0;pointer-events:none;
+  transform:translateY(62px);transform-style:preserve-3d;
+  transition:transform .52s cubic-bezier(.18,.82,.22,1),opacity .28s ease;
 }
-nav.tabs button[data-tab].active,
-nav.tabs button[data-tab].active.drawer-open{
-  z-index:5;color:#f2fffc;border-color:#8df0d8;
-  background:linear-gradient(180deg,#b6eee0 0%,#58aa9a 12%,#23665f 100%);
-  box-shadow:inset 0 2px 0 #ffffff88,inset 0 -8px 12px #0a343b66,0 15px 24px #020914aa,0 0 20px #62e5c333;
-  transform:translate3d(0,-23px,58px) rotateX(-3deg) scale(1.07);
-  opacity:1;
+.cabinet:hover .files,.cabinet:focus-within .files{
+  opacity:1;pointer-events:auto;transform:translateY(0);
 }
-nav.tabs button[data-tab].active::after{background:#d9fff5;box-shadow:0 0 9px #7fffe0}
-nav.tabs button[data-tab].drawer-closing{animation:za-file-slide-in .32s cubic-bezier(.4,0,.8,.3) both;pointer-events:none}
-nav.tabs button[data-tab].drawer-pulling{animation:za-file-slide-out .58s cubic-bezier(.16,.82,.24,1) both}
+.cabinet .file-tab{
+  appearance:none;position:relative;z-index:1;flex:1 1 0;min-width:0;height:69px;
+  display:flex;align-items:center;justify-content:center;padding:15px 7px 9px;
+  overflow:visible;border:1px solid #b7b39f;border-bottom:0;border-radius:7px 7px 0 0;
+  background:linear-gradient(145deg,#fff9e9 0%,#e8dfc9 58%,#c9bea7 100%);
+  color:#263548;font-size:12px;font-weight:800;line-height:1.2;text-align:center;
+  white-space:normal;text-shadow:0 1px 0 #fff9;
+  box-shadow:inset 0 2px 0 #fff,2px 0 5px #0003;
+  transform:translate3d(0,58px,-20px) rotateX(-9deg) scale(.94);
+  transform-origin:50% 100%;opacity:.2;cursor:pointer;
+  transition:transform .5s cubic-bezier(.18,.82,.22,1),opacity .28s ease,filter .25s ease,box-shadow .25s ease;
+}
+.cabinet .file-tab::before{
+  content:"";position:absolute;left:8px;top:-9px;width:43%;height:10px;
+  border:1px solid #c7bea9;border-bottom:0;border-radius:5px 5px 0 0;
+  background:linear-gradient(180deg,#fff9e9,#e8dfc9);
+}
+.cabinet .file-tab:nth-child(even){background:linear-gradient(145deg,#f2f5fa 0%,#d8e1eb 60%,#b9c7d5 100%);border-color:#aab9c8}
+.cabinet .file-tab:nth-child(even)::before{background:linear-gradient(180deg,#f2f5fa,#d8e1eb);border-color:#aab9c8}
+.cabinet:hover .file-tab,.cabinet:focus-within .file-tab{
+  transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1;
+}
+.cabinet .file-tab:hover:not(.active){
+  z-index:6;filter:brightness(1.08);
+  transform:translate3d(0,-9px,22px) rotateX(-3deg) scale(1.035);
+  box-shadow:inset 0 2px 0 #fff,0 12px 18px #02071188;
+}
+.cabinet .file-tab.active,.cabinet .file-tab.active.drawer-open{
+  z-index:7;border-color:#75d9bd;
+  background:linear-gradient(150deg,#d9fff0 0%,#8bd9bd 52%,#4c9d88 100%);
+  color:#12382f;
+  box-shadow:inset 0 2px 0 #fff,0 13px 22px #020711a6,0 0 18px #65d9b54a;
+  transform:translate3d(0,-18px,54px) rotateX(-4deg) scale(1.055);opacity:1;
+}
+.cabinet .file-tab.active::before{background:linear-gradient(180deg,#d9fff0,#8bd9bd);border-color:#75d9bd}
+.cabinet .file-tab.drawer-closing{animation:za-file-slide-in .3s cubic-bezier(.4,0,.8,.3) both;pointer-events:none}
+.cabinet .file-tab.drawer-pulling{animation:za-file-slide-out .56s cubic-bezier(.16,.82,.24,1) both}
 @keyframes za-file-slide-in{
-  0%{transform:translate3d(0,-23px,58px) rotateX(-3deg) scale(1.07);opacity:1}
-  100%{transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1}
+  0%{transform:translate3d(0,-18px,54px) rotateX(-4deg) scale(1.055);opacity:1}
+  65%{transform:translate3d(0,7px,-12px) rotateX(3deg) scale(.98);opacity:1}
+  100%{transform:translate3d(0,58px,-20px) rotateX(-9deg) scale(.94);opacity:.2}
 }
 @keyframes za-file-slide-out{
-  0%{transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1}
-  65%{transform:translate3d(0,-29px,70px) rotateX(-5deg) scale(1.1);opacity:1}
-  100%{transform:translate3d(0,-23px,58px) rotateX(-3deg) scale(1.07);opacity:1}
+  0%{transform:translate3d(0,58px,-20px) rotateX(-9deg) scale(.94);opacity:.2}
+  58%{transform:translate3d(0,-25px,68px) rotateX(-7deg) scale(1.09);opacity:1}
+  100%{transform:translate3d(0,-18px,54px) rotateX(-4deg) scale(1.055);opacity:1}
 }
-nav.tabs.is-transitioning button[data-tab]{cursor:wait}
+.cabinet.is-transitioning .file-tab{cursor:wait}
 @media(max-width:760px){
-  nav.tabs{min-height:260px;padding:86px 14px 18px;gap:5px;flex-wrap:wrap;align-content:flex-end}
-  nav.tabs button[data-tab]{flex:1 1 21%;min-height:72px;font-size:11px}
+  nav.tabs.cabinet{height:auto;min-height:330px;padding:42px 12px 14px;gap:12px}
+  .cabinet .drawer{min-height:122px}
+  .cabinet .files{left:7px;right:7px;gap:4px;height:76px}
+  .cabinet .file-tab{height:66px;padding:12px 4px 8px;font-size:11px}
+  .cabinet .wrapper{width:90px}
 }
 @media(max-width:480px){
-  nav.tabs{min-height:300px;padding:83px 10px 16px;gap:5px}
-  nav.tabs button[data-tab]{flex:1 1 42%;min-height:67px}
+  nav.tabs.cabinet{min-height:350px;padding:42px 9px 12px}
+  .cabinet .files{left:5px;right:5px;gap:3px}
+  .cabinet .file-tab{font-size:10px;padding-left:3px;padding-right:3px}
+  .cabinet-brand{left:13px;right:13px}
+}
+@media(hover:none){
+  .cabinet .files{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .cabinet .file-tab{opacity:1;transform:none}
 }
 @media(prefers-reduced-motion:reduce){
-  nav.tabs button[data-tab],nav.tabs button[data-tab].drawer-closing,nav.tabs button[data-tab].drawer-pulling{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+  .cabinet .files,.cabinet .file-tab,.cabinet .file-tab.drawer-closing,.cabinet .file-tab.drawer-pulling{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
 }
-
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
@@ -1688,7 +1728,26 @@ nav.tabs.is-transitioning button[data-tab]{cursor:wait}
 </svg><time id="liveClock" class="live-clock" aria-label="Current local time" aria-live="off">00:00:00</time></div><strong id="today"></strong></div><div class="session-panel no-print"><span class="status" id="net">Checking connection</span><span class="pill" id="profileBadge"></span><label class="hidden" id="workspaceLabel" for="workspaceSelect">Workspace</label><select id="workspaceSelect" class="hidden" aria-label="Switch fleet workspace"></select><button id="logoutBtn" type="button">Sign out</button></div></header>
 <main>
 <div class="page-toolbar"><span class="toolbar-note">Local-first workspace · records save on this device</span><div class="actions no-print"><button id="backup">Export backup</button><button id="restore">Import backup</button><input id="backupFile" class="hidden" type="file" accept="application/json"></div></div>
-<nav class="tabs no-print"><button class="active" data-tab="home">Dashboard</button><button data-tab="trips">Trips</button><button data-tab="fuel">Fuel</button><button data-tab="fleet">Fleet</button><button data-tab="planning">Planning</button><button data-tab="customers">Customers &amp; finance</button><button data-tab="reports">Reports</button></nav>
+<nav class="tabs no-print cabinet" aria-label="Main navigation">
+  <div class="cabinet-brand"><span>ZA REPORTS</span><span>FLEET RECORDS</span></div>
+  <div class="drawer drawer-operations">
+    <div class="wrapper"><label>OPERATIONS</label><div class="handle"></div></div>
+    <div class="files" role="group" aria-label="Operations folders">
+      <button type="button" class="file-tab active" data-tab="home" aria-current="page">Dashboard</button>
+      <button type="button" class="file-tab" data-tab="trips">Trips</button>
+      <button type="button" class="file-tab" data-tab="fuel">Fuel</button>
+      <button type="button" class="file-tab" data-tab="fleet">Fleet</button>
+    </div>
+  </div>
+  <div class="drawer drawer-management">
+    <div class="wrapper"><label>MANAGEMENT</label><div class="handle"></div></div>
+    <div class="files" role="group" aria-label="Management folders">
+      <button type="button" class="file-tab" data-tab="planning">Planning</button>
+      <button type="button" class="file-tab" data-tab="customers">Customers &amp; Finance</button>
+      <button type="button" class="file-tab" data-tab="reports">Reports</button>
+    </div>
+  </div>
+</nav>
 <button type="button" id="backToTabs" class="back-to-tabs no-print hidden" aria-label="Jump back to navigation tabs" title="Back to navigation">↑ <span>Back to tabs</span></button>
 
 <section id="fleet" class="view hidden">
