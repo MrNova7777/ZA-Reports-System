@@ -1571,6 +1571,87 @@ nav.tabs.is-transitioning button[data-tab]{cursor:wait}
 @media(prefers-reduced-motion:reduce){
   nav.tabs button[data-tab],nav.tabs button[data-tab].drawer-closing,nav.tabs button[data-tab].drawer-pulling{animation:none!important;transition:none!important;transform:none!important}
 }
+
+/* v0.4.2: centered cabinet, folders revealed on hover */
+nav.tabs{
+  width:min(100%,860px);min-height:238px;margin:34px auto 28px;padding:91px 24px 24px;
+  display:flex;align-items:flex-end;justify-content:center;gap:8px;flex-wrap:nowrap;
+  position:relative;isolation:isolate;overflow:visible;
+  border:2px solid #526b84;border-radius:17px 17px 23px 23px;
+  background:
+    linear-gradient(180deg,transparent 0 54%,#20364e 54.5%,#17283d 100%),
+    linear-gradient(145deg,#344d68,#1b2e45 48%,#101d2e);
+  box-shadow:inset 0 3px 0 #e4f3ff24,inset 0 -13px 22px #07111f99,0 20px 38px #02091480;
+  perspective:1250px;transform-style:preserve-3d;
+}
+nav.tabs::before{
+  content:"";position:absolute;left:14px;right:14px;top:13px;height:27px;border-radius:8px;
+  background:linear-gradient(180deg,#7189a2,#3a526d 55%,#263d56);
+  border:1px solid #8ba1b855;box-shadow:inset 0 2px 0 #ffffff35,0 5px 9px #050d18a6;
+  pointer-events:none;
+}
+nav.tabs::after{
+  content:"";position:absolute;left:50%;top:20px;transform:translateX(-50%);
+  width:88px;height:10px;border-radius:8px;
+  background:linear-gradient(180deg,#0c1725,#617d99);
+  border:1px solid #8ba4bb77;box-shadow:inset 0 2px 3px #000b,0 1px 0 #ffffff25;
+  pointer-events:none;
+}
+nav.tabs button[data-tab]{
+  z-index:2;position:relative;flex:1 1 0;min-width:0;min-height:88px;
+  padding:13px 7px 16px;border:1px solid #8da6bd;border-bottom:0;border-radius:9px 9px 0 0;
+  color:#e5f0fa;font-size:12px;line-height:1.2;white-space:normal;
+  background:linear-gradient(180deg,#a9bfd2 0%,#6d88a2 10%,#3b5875 100%);
+  box-shadow:inset 0 2px 0 #ffffff55,inset 0 -7px 12px #10243a88,3px 0 5px #050d1877;
+  transform:translate3d(0,67px,-28px) rotateX(-9deg) scale(.94);
+  transform-origin:50% 100%;opacity:.35;
+  transition:transform .58s cubic-bezier(.18,.82,.22,1),opacity .32s ease,filter .32s ease,box-shadow .32s ease;
+}
+nav.tabs button[data-tab]::after{
+  content:"";position:absolute;left:50%;bottom:7px;width:25px;height:4px;
+  transform:translateX(-50%);border-radius:5px;background:#c8d9e8;
+  box-shadow:0 1px 3px #06111f99;
+}
+nav.tabs:hover button[data-tab],nav.tabs:focus-within button[data-tab]{
+  transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1;filter:none;
+}
+nav.tabs button[data-tab]:hover:not(.active){
+  transform:translate3d(0,-9px,24px) rotateX(-3deg) scale(1.025);
+  color:#fff;border-color:#d1e7f8;filter:brightness(1.12);
+}
+nav.tabs button[data-tab].active,
+nav.tabs button[data-tab].active.drawer-open{
+  z-index:5;color:#f2fffc;border-color:#8df0d8;
+  background:linear-gradient(180deg,#b6eee0 0%,#58aa9a 12%,#23665f 100%);
+  box-shadow:inset 0 2px 0 #ffffff88,inset 0 -8px 12px #0a343b66,0 15px 24px #020914aa,0 0 20px #62e5c333;
+  transform:translate3d(0,-23px,58px) rotateX(-3deg) scale(1.07);
+  opacity:1;
+}
+nav.tabs button[data-tab].active::after{background:#d9fff5;box-shadow:0 0 9px #7fffe0}
+nav.tabs button[data-tab].drawer-closing{animation:za-file-slide-in .32s cubic-bezier(.4,0,.8,.3) both;pointer-events:none}
+nav.tabs button[data-tab].drawer-pulling{animation:za-file-slide-out .58s cubic-bezier(.16,.82,.24,1) both}
+@keyframes za-file-slide-in{
+  0%{transform:translate3d(0,-23px,58px) rotateX(-3deg) scale(1.07);opacity:1}
+  100%{transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1}
+}
+@keyframes za-file-slide-out{
+  0%{transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1}
+  65%{transform:translate3d(0,-29px,70px) rotateX(-5deg) scale(1.1);opacity:1}
+  100%{transform:translate3d(0,-23px,58px) rotateX(-3deg) scale(1.07);opacity:1}
+}
+nav.tabs.is-transitioning button[data-tab]{cursor:wait}
+@media(max-width:760px){
+  nav.tabs{min-height:260px;padding:86px 14px 18px;gap:5px;flex-wrap:wrap;align-content:flex-end}
+  nav.tabs button[data-tab]{flex:1 1 21%;min-height:72px;font-size:11px}
+}
+@media(max-width:480px){
+  nav.tabs{min-height:300px;padding:83px 10px 16px;gap:5px}
+  nav.tabs button[data-tab]{flex:1 1 42%;min-height:67px}
+}
+@media(prefers-reduced-motion:reduce){
+  nav.tabs button[data-tab],nav.tabs button[data-tab].drawer-closing,nav.tabs button[data-tab].drawer-pulling{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
