@@ -1881,6 +1881,23 @@ nav.tabs.cabinet .drawer .handle{
 @media(prefers-reduced-motion:reduce){
   nav.tabs.cabinet .drawer{transform:none!important}
 }
+
+/* v0.4.8: transparent rotating Earth background; preserve the existing space backdrop and UI */
+#za-earth-background{
+  position:fixed;inset:0;width:100%;height:100%;
+  display:block;z-index:0;pointer-events:none;
+  opacity:.82;
+}
+#loginScreen,body>header,body>main,body>footer{
+  position:relative;z-index:1;
+}
+@media(prefers-reduced-motion:reduce){
+  #za-earth-background{opacity:.68}
+}
+@media print{
+  #za-earth-background{display:none!important}
+}
+
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
@@ -2076,6 +2093,82 @@ nav.tabs.cabinet .drawer .handle{
   <article class="card"><h2>Customer invoicing &amp; payments</h2><form id="invoiceForm" class="form"><div class="field"><label>Invoice number</label><input id="invoiceNumber" required maxlength="50"></div><div class="field"><label>Customer</label><select id="invoiceCustomer" required><option value="">Select customer</option></select></div><div class="field"><label>Invoice date</label><input id="invoiceDate" type="date" required></div><div class="field"><label>Due date</label><input id="invoiceDue" type="date"></div><div class="field"><label>Description</label><input id="invoiceDescription" required maxlength="180"></div><div class="field"><label>Amount (R)</label><input id="invoiceAmount" type="number" min=".01" step=".01" required></div><div class="field"><label>Paid (R)</label><input id="invoicePaid" type="number" min="0" step=".01" value="0"></div><div class="field"><label>Status</label><select id="invoiceStatus"><option>Draft</option><option>Sent</option><option>Part-paid</option><option>Paid</option><option>Overdue</option></select></div><div class="field full"><button class="primary">Save invoice</button></div></form><div id="invoiceTable" class="table"></div></article>
   <article class="card"><div class="row"><h2>Fleet profitability snapshot</h2><button type="button" id="growthCsv">Export planning data CSV</button></div><p class="hint">Indicative view from invoices, fuel, maintenance and operating expenses recorded in this workspace. Excludes VAT treatment, depreciation, payroll, finance costs and unrecorded expenses. Not an accounting statement.</p><div class="grid"><div class="card"><div class="label">Invoice revenue</div><div class="metric" id="profitRevenue">R0.00</div></div><div class="card"><div class="label">Recorded fleet costs</div><div class="metric" id="profitCosts">R0.00</div></div><div class="card"><div class="label">Indicative contribution</div><div class="metric" id="profitContribution">R0.00</div></div><div class="card"><div class="label">Unpaid balance</div><div class="metric" id="profitUnpaid">R0.00</div></div></div></article>
 </section></main><footer>ZA Reports v0.3.18 · Offline-first record keeping. Export backups regularly. Data is not synced between devices.</footer><div id="toast" class="toast hidden"></div><dialog id="podImageDialog" style="max-width:min(900px,94vw);width:100%;max-height:85vh;background:#142136;color:#edf3fb;border:1px solid #40536b;border-radius:14px;padding:18px"><div class="row"><h2>Proof-of-delivery images</h2><button type="button" id="closePodImages">Close</button></div><div id="podImageContent"></div></dialog>
+
+<!-- Transparent Three.js Earth background. Original Earth/cloud texture URLs and material maps are retained. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.128.0/three.min.js" defer></script>
+<script>
+(()=>{
+  'use strict';
+  const start=()=>{
+    if(!window.THREE)return;
+    const canvas=document.createElement('canvas');
+    canvas.id='za-earth-background';
+    canvas.setAttribute('aria-hidden','true');
+    document.body.appendChild(canvas);
+    let renderer,earth,cloud,frame=0;
+    try{
+      renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+      renderer.setClearColor(0x000000,0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+      renderer.setSize(window.innerWidth,window.innerHeight);
+      const scene=new THREE.Scene();
+      const camera=new THREE.PerspectiveCamera(45,window.innerWidth/window.innerHeight,1,1000);
+      camera.position.z=160;
+
+      const loader=new THREE.TextureLoader();
+      const earthTexture=loader.load('https://i.postimg.cc/ry0pcyyZ/earth.jpg');
+      const earthBump=loader.load('https://i.postimg.cc/mgrJfkBt/bump.jpg');
+      const earthSpecular=loader.load('https://i.postimg.cc/R06YhY3m/spec.jpg');
+      earth=new THREE.Mesh(
+        new THREE.SphereGeometry(30,32,32),
+        new THREE.MeshPhongMaterial({shininess:40,bumpScale:1,map:earthTexture,bumpMap:earthBump,specularMap:earthSpecular})
+      );
+      scene.add(earth);
+
+      const cloudTexture=loader.load('https://i.postimg.cc/k4WhFtFh/cloud.png');
+      cloud=new THREE.Mesh(
+        new THREE.SphereGeometry(31,32,32),
+        new THREE.MeshBasicMaterial({shininess:10,map:cloudTexture,transparent:true,opacity:.8,depthWrite:false})
+      );
+      scene.add(cloud);
+
+      const pointLight=new THREE.PointLight(0xffffff);
+      pointLight.position.set(-400,100,150);
+      scene.add(pointLight);
+      scene.add(new THREE.AmbientLight(0x222222));
+
+      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const resize=()=>{
+        camera.aspect=window.innerWidth/window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth,window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+      };
+      const animate=()=>{
+        frame=requestAnimationFrame(animate);
+        if(!reducedMotion&&!document.hidden){
+          earth.rotation.y+=.001;
+          cloud.rotation.y+=.001;
+        }
+        renderer.render(scene,camera);
+      };
+      window.addEventListener('resize',resize,{passive:true});
+      document.addEventListener('visibilitychange',()=>{
+        if(!document.hidden)renderer.render(scene,camera);
+      });
+      animate();
+    }catch(error){
+      console.warn('ZA Reports Earth background could not start:',error);
+      if(renderer)renderer.dispose();
+      canvas.remove();
+      if(frame)cancelAnimationFrame(frame);
+    }
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+
 <script>
 (()=>{
 'use strict';
