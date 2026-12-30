@@ -228,22 +228,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
   --glass-text:#edf6ff;
   --glass-muted:#9db1c9;
 }
-html{background:#070d18}
+html{background:#000}
 body{
   color:var(--glass-text);
-  background:
-    radial-gradient(ellipse at 12% 8%,rgba(37,115,158,.22),transparent 36%),
-    radial-gradient(ellipse at 88% 18%,rgba(89,67,160,.20),transparent 34%),
-    radial-gradient(ellipse at 52% 100%,rgba(27,105,113,.12),transparent 42%),
-    linear-gradient(145deg,#080f1c 0%,#0b1424 48%,#080e1a 100%);
+  background-color:#000;
+  background-image:none;
   background-attachment:fixed;
 }
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.2;
-  background-image:linear-gradient(rgba(145,190,226,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(145,190,226,.045) 1px,transparent 1px);
-  background-size:42px 42px;
-  mask-image:linear-gradient(to bottom,black,transparent 88%);
-}
+body:before{display:none!important;content:none!important}
 header{padding-top:30px}
 .brand-mark{filter:drop-shadow(0 0 13px rgba(84,190,226,.28)) drop-shadow(0 5px 12px #0008)}
 .brand-copy h1{
@@ -1884,7 +1876,7 @@ nav.tabs.cabinet .drawer .handle{
 
 /* v0.4.8: transparent rotating Earth background; preserve the existing space backdrop and UI */
 
-/* Retain the supplied space wallpaper beneath the existing ambient space gradients. */
+/* Use the supplied space wallpaper on a pure black base, without coloured ambient gradients. */
 body{
   background-color:#000;
   background-image:url("https://i.postimg.cc/br3g30GL/bg.jpg");
