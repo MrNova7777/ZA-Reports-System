@@ -1,3 +1,11 @@
+## Version 0.4.3 two-drawer filing cabinet navigation
+
+- Replaced the flat navigation strip with one centred, two-drawer filing cabinet.
+- Added seven named folders across Operations and Management drawers.
+- Folder tabs reveal from inside the drawers on hover/focus, and the selected folder pulls forward when its section opens.
+- Preserved the existing section IDs, tab data attributes, role restrictions and navigation behaviour.
+- Updated the service-worker cache to `za-reports-v57`.
+
 ## Version 0.3.17 balanced header sizing
 
 - Increased the brand emblem and ZA Reports title to a more readable scale.
