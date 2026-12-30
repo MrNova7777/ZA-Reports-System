@@ -2977,4 +2977,14 @@ nav.tabs.cabinet .file-tab.drawer-open{
   box-shadow:inset 0 2px 0 #fff,0 0 0 2px #b88b5a88,0 0 16px #b88b5a55,0 12px 20px #0009!important;
 }
 </style>
+<style>
+/* v0.4.13: remove the animated blue top-edge slab from the login card.
+   Keep the login top-line content, card surface, 3D tilt and background canvases intact. */
+#loginScreen.auth-screen::before{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+  box-shadow:none!important;
+}
+</style>
 </body></html>
