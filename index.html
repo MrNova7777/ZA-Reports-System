@@ -2150,7 +2150,7 @@ body>header,body>main,body>footer{position:relative;z-index:3}
         new THREE.SphereGeometry(78,64,64),
         new THREE.MeshPhongMaterial({shininess:40,bumpScale:1,map:earthTexture,bumpMap:earthBump,specularMap:earthSpecular})
       );
-      earth.position.x=window.innerWidth<760?0:75;
+      earth.position.x=0;
       scene.add(earth);
 
       const cloudTexture=loader.load('https://i.postimg.cc/k4WhFtFh/cloud.png');
@@ -2170,7 +2170,7 @@ body>header,body>main,body>footer{position:relative;z-index:3}
       const resize=()=>{
         camera.aspect=window.innerWidth/window.innerHeight;
         camera.updateProjectionMatrix();
-        earth.position.x=window.innerWidth<760?0:75;
+        earth.position.x=0;
         cloud.position.x=earth.position.x;
         renderer.setSize(window.innerWidth,window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
