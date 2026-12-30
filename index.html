@@ -1913,9 +1913,17 @@ body{
   #za-earth-background{display:none!important}
 }
 
+
+/* v0.4.9: fine pinprick stars on the login backdrop */
+#za-login-stars{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;opacity:.82}
+#loginScreen.auth-screen{position:relative;z-index:2}
+body>header,body>main,body>footer{position:relative;z-index:2}
+@media(prefers-reduced-motion:reduce){#za-login-stars{opacity:.65}}
+@media print{#za-login-stars{display:none!important}}
+
 </style>
 </head>
-<body><section id="loginScreen" class="auth-screen">
+<body><canvas id="za-login-stars" aria-hidden="true"></canvas><section id="loginScreen" class="auth-screen">
   <div class="auth-topline"><span class="auth-status-dot"></span> ZA REPORTS <span class="auth-topline-note">FLEET OPERATIONS PLATFORM</span></div>
   <div class="auth-brand"><img class="brand-mark" src="./logo.svg" alt="ZA Reports emblem" width="62" height="62"><div class="auth-brand-copy"><p class="auth-kicker">ONE WORKSPACE. COMPLETE VISIBILITY.</p><h1><span class="za-strobe-za">ZA</span> <span class="za-strobe-reports">Reports</span></h1><p class="auth-subtitle">TRIP INTELLIGENCE <i></i> FLEET MANAGEMENT <i></i> OPERATIONAL CONTROL</p></div></div>
   <div class="auth-intro"><h2>Welcome back</h2><p>Sign in to access your fleet workspace, manage daily operations and keep your records in one place.</p></div>
@@ -2128,23 +2136,25 @@ body{
       renderer.setSize(window.innerWidth,window.innerHeight);
       const scene=new THREE.Scene();
       const camera=new THREE.PerspectiveCamera(45,window.innerWidth/window.innerHeight,1,1000);
-      camera.position.z=160;
+      camera.position.z=150;
 
       const loader=new THREE.TextureLoader();
       const earthTexture=loader.load('https://i.postimg.cc/ry0pcyyZ/earth.jpg');
       const earthBump=loader.load('https://i.postimg.cc/mgrJfkBt/bump.jpg');
       const earthSpecular=loader.load('https://i.postimg.cc/R06YhY3m/spec.jpg');
       earth=new THREE.Mesh(
-        new THREE.SphereGeometry(30,32,32),
+        new THREE.SphereGeometry(39,48,48),
         new THREE.MeshPhongMaterial({shininess:40,bumpScale:1,map:earthTexture,bumpMap:earthBump,specularMap:earthSpecular})
       );
+      earth.position.x=window.innerWidth<760?24:47;
       scene.add(earth);
 
       const cloudTexture=loader.load('https://i.postimg.cc/k4WhFtFh/cloud.png');
       cloud=new THREE.Mesh(
-        new THREE.SphereGeometry(31,32,32),
+        new THREE.SphereGeometry(40,48,48),
         new THREE.MeshBasicMaterial({shininess:10,map:cloudTexture,transparent:true,opacity:.8,depthWrite:false})
       );
+      cloud.position.x=earth.position.x;
       scene.add(cloud);
 
       const pointLight=new THREE.PointLight(0xffffff);
@@ -2156,6 +2166,8 @@ body{
       const resize=()=>{
         camera.aspect=window.innerWidth/window.innerHeight;
         camera.updateProjectionMatrix();
+        earth.position.x=window.innerWidth<760?24:47;
+        cloud.position.x=earth.position.x;
         renderer.setSize(window.innerWidth,window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
       };
@@ -2181,6 +2193,49 @@ body{
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();
+})();
+
+</script>
+
+<script>
+/* Small, softly twinkling star points. No geometric blocks, external images or extra libraries. */
+(()=>{
+ const canvas=document.getElementById('za-login-stars');
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx)return;
+ let w=0,h=0,stars=[],last=0,raf=0;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const login=document.getElementById('loginScreen');
+ const resize=()=>{
+   const dpr=Math.min(window.devicePixelRatio||1,1.5);
+   w=window.innerWidth;h=window.innerHeight;
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   canvas.style.width=w+'px';canvas.style.height=h+'px';
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   const count=Math.min(240,Math.max(85,Math.round(w*h/7200)));
+   stars=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*.8,a:.16+Math.random()*.48,p:Math.random()*6.283,v:.45+Math.random()*.8}));
+   draw(0);
+ };
+ const draw=t=>{
+   ctx.clearRect(0,0,w,h);
+   for(const s of stars){
+     const pulse=reduced?1:.58+.42*Math.sin(t*.001*s.v+s.p);
+     ctx.beginPath();
+     ctx.fillStyle='rgba(205,226,255,'+(s.a*pulse).toFixed(3)+')';
+     ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+   }
+ };
+ const animate=t=>{
+   raf=requestAnimationFrame(animate);
+   if(document.hidden||!login||login.classList.contains('hidden'))return;
+   if(t-last<40)return;
+   last=t;draw(t);
+ };
+ resize();
+ if(!reduced)raf=requestAnimationFrame(animate);
+ window.addEventListener('resize',resize,{passive:true});
+ if(login)new MutationObserver(()=>{if(login.classList.contains('hidden'))ctx.clearRect(0,0,w,h);else draw(performance.now())}).observe(login,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 
