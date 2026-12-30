@@ -2158,9 +2158,8 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
 #za-flight-background{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;opacity:.92}
 #za-earth-background{z-index:1}
 #za-login-stars{z-index:2}
-#dir{position:fixed;right:12px;top:12px;z-index:4;min-width:100px;padding:7px 10px;background:rgba(255,255,255,.58);border:1px solid rgba(210,230,255,.55);border-radius:5px;color:#111;font: bold 12px "Times New Roman",serif;text-align:center;opacity:.72;cursor:pointer;user-select:none;pointer-events:auto}
-#dir:hover,#dir:focus-visible{opacity:.95;outline:2px solid #8edfff;outline-offset:2px}
-@media print{#za-flight-background,#dir{display:none!important}}
+#za-flight-background{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;opacity:.92}
+@media print{#za-flight-background{display:none!important}}
 </style>
 </head>
 <body><canvas id="za-login-stars" aria-hidden="true"></canvas><section id="loginScreen" class="auth-screen">
@@ -2391,20 +2390,11 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
       renderer.setClearColor(0x000000,0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
       renderer.setSize(window.innerWidth,window.innerHeight);
-    let flightRenderer=null,flightCamera=null,flightScene=null,flightStars=null,flightPlanets=[],flightDirection=1,flightTurning=false,flightZooming=false,flightLast=0;
+    let flightRenderer=null,flightCamera=null,flightScene=null,flightStars=null,flightPlanets=[],flightLast=0;
     const flightCanvas=document.createElement('canvas');
     flightCanvas.id='za-flight-background';
     flightCanvas.setAttribute('aria-hidden','true');
     document.body.appendChild(flightCanvas);
-    const zoomControl=document.createElement('div');
-    zoomControl.id='dir';zoomControl.textContent='Click to Zoom';zoomControl.setAttribute('role','button');zoomControl.setAttribute('tabindex','0');zoomControl.setAttribute('aria-label','Hold to zoom through space');
-    document.body.appendChild(zoomControl);
-    const beginZoom=e=>{e.preventDefault();flightZooming=true;};
-    const endZoom=()=>{flightZooming=false;};
-    zoomControl.addEventListener('pointerdown',beginZoom);
-    window.addEventListener('pointerup',endZoom);
-    zoomControl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flightZooming=true;}});
-    zoomControl.addEventListener('keyup',endZoom);
     try{
       flightRenderer=new THREE.WebGLRenderer({canvas:flightCanvas,alpha:true,antialias:false,powerPreference:'low-power'});
       flightRenderer.setClearColor(0x000000,0);
@@ -2429,9 +2419,15 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
       for(let i=0;i<1800;i++){starPositions[i*3]=Math.random()*520-260;starPositions[i*3+1]=Math.random()*300-150;starPositions[i*3+2]=-80-Math.random()*820;}
       const starGeometry=new THREE.BufferGeometry();
       starGeometry.setAttribute('position',new THREE.BufferAttribute(starPositions,3));
-      const starMaterial=new THREE.PointsMaterial({color:0xdceaff,size:.85,transparent:true,opacity:.78,sizeAttenuation:true,depthWrite:false});
+      const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;
+      const glowContext=glowCanvas.getContext('2d');
+      const glow=glowContext.createRadialGradient(32,32,0,32,32,32);
+      glow.addColorStop(0,'rgba(255,255,255,1)');glow.addColorStop(.18,'rgba(225,240,255,.95)');glow.addColorStop(.48,'rgba(175,210,255,.35)');glow.addColorStop(1,'rgba(150,195,255,0)');
+      glowContext.fillStyle=glow;glowContext.fillRect(0,0,64,64);
+      const glowTexture=new THREE.CanvasTexture(glowCanvas);
+      const starMaterial=new THREE.PointsMaterial({color:0xffffff,map:glowTexture,size:3.2,transparent:true,opacity:.9,alphaTest:.025,sizeAttenuation:false,depthWrite:false});
       flightStars=new THREE.Points(starGeometry,starMaterial);flightScene.add(flightStars);
-    }catch(flightError){console.warn('ZA Reports planetary fly-through could not start:',flightError);if(flightRenderer)flightRenderer.dispose();flightCanvas.remove();zoomControl.remove();flightRenderer=null;}
+    }catch(flightError){console.warn('ZA Reports planetary fly-through could not start:',flightError);if(flightRenderer)flightRenderer.dispose();flightCanvas.remove();flightRenderer=null;}
       const scene=new THREE.Scene();
       const camera=new THREE.PerspectiveCamera(45,window.innerWidth/window.innerHeight,1,1000);
       camera.position.z=220;
@@ -2477,14 +2473,14 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
           if(flightRenderer&&flightCamera){
             const delta=Math.min(.05,(now-(flightLast||now))/1000||1/60);flightLast=now;
             if(!reducedMotion){
-              flightPlanets.forEach(p=>p.rotation.y+=p.userData.spin*delta*60);
-              /* Gentle camera drift only: no abrupt 180-degree turns or runaway movement. */
-              flightCamera.position.x=Math.sin(now*.00016)*2.4;
-              flightCamera.position.y=Math.sin(now*.00011)*.65;
+              flightPlanets.forEach(p=>p.rotation.y+=p.userData.spin*delta*110);
+              /* Smooth lateral drift and continuous forward travel through a deep starfield. */
+              flightCamera.position.x=Math.sin(now*.00032)*4.5;
+              flightCamera.position.y=Math.sin(now*.00023)*1.35;
               flightCamera.rotation.set(0,0,0);
+              flightStars.position.z+=delta*34;
+              if(flightStars.position.z>80)flightStars.position.z=-820;
             }
-            if(flightZooming)flightCamera.position.z=Math.max(-18,flightCamera.position.z-.035*delta*60);
-            else flightCamera.position.z=Math.min(0,flightCamera.position.z+.025*delta*60);
             flightRenderer.render(flightScene,flightCamera);
           }
         }
