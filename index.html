@@ -1496,64 +1496,77 @@ header.app-header{
 }
 
 
-/* v0.4.0: dimensional filing-cabinet navigation drawers */
+/* v0.4.1: one filing cabinet with individual animated file folders */
 nav.tabs{
-  position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-  align-items:stretch;gap:8px;padding:17px 14px 13px;margin:24px 0 20px;
-  border:1px solid #38516b;border-radius:15px;
-  background:linear-gradient(180deg,#263b53 0%,#1a2a3e 18%,#101c2c 100%);
-  box-shadow:inset 0 2px 0 #ffffff18,inset 0 -5px 12px #02091470,0 12px 25px #02091455;
+  position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:flex-start;
+  gap:5px;flex-wrap:wrap;padding:34px 16px 12px;margin:24px 0 20px;
+  min-height:112px;border:2px solid #405873;border-radius:13px 13px 17px 17px;
+  background:
+    linear-gradient(180deg,#314a65 0%,#253a52 12%,#1b2d43 13%,#17283c 100%);
+  box-shadow:inset 0 3px 0 #d6e9ff18,inset 0 -9px 16px #07111f8c,0 13px 25px #02091466;
   perspective:1100px;transform-style:preserve-3d;
 }
 nav.tabs::before{
-  content:"";position:absolute;left:10px;right:10px;top:6px;height:5px;border-radius:5px;
-  background:linear-gradient(90deg,#405b76,#8198ad 50%,#405b76);
-  box-shadow:0 2px 5px #020914aa,inset 0 1px #d9eaff45;pointer-events:none;
+  content:"";position:absolute;left:0;right:0;top:0;height:21px;
+  border-radius:10px 10px 0 0;
+  background:linear-gradient(180deg,#637d98,#344e69 65%,#20364f);
+  border-bottom:1px solid #0b1727;
+  box-shadow:inset 0 2px 0 #ffffff20,0 3px 7px #02091470;
+  pointer-events:none;
+}
+nav.tabs::after{
+  content:"";position:absolute;right:15px;top:7px;width:62px;height:7px;border-radius:8px;
+  background:linear-gradient(180deg,#172638,#607b96);
+  border:1px solid #8198ad55;box-shadow:inset 0 1px 2px #0009,0 1px 1px #ffffff18;
+  pointer-events:none;
 }
 nav.tabs button[data-tab]{
-  position:relative;min-width:0;min-height:54px;padding:11px 8px 13px;
-  border:1px solid #4a617a;border-top-color:#8297aa;border-radius:7px 7px 5px 5px;
-  color:#c5d4e2;background:linear-gradient(180deg,#344b64 0%,#25394f 13%,#1a2a3d 100%);
-  box-shadow:inset 0 2px 0 #ffffff18,inset 0 -5px 8px #07111f65,0 4px 0 #0b1522,0 7px 9px #02091455;
-  transform:translateZ(0) rotateX(0deg);transform-origin:50% 0;
+  position:relative;z-index:1;min-width:0;min-height:52px;flex:1 1 105px;
+  padding:12px 9px 15px;border:1px solid #617b96;border-bottom:0;
+  border-radius:7px 7px 0 0;color:#d1dfec;
+  background:linear-gradient(180deg,#8197ad 0%,#526d88 8%,#304b68 100%);
+  box-shadow:inset 0 2px 0 #ffffff45,inset 0 -5px 8px #14283d75,2px 0 3px #07111f66;
+  transform:translate3d(0,0,0) rotateX(0deg);transform-origin:50% 100%;
   transition:transform .38s cubic-bezier(.2,.8,.2,1),background .28s,border-color .28s,box-shadow .28s,color .28s;
   white-space:normal;line-height:1.2;font-size:12px;
 }
 nav.tabs button[data-tab]::after{
-  content:"";position:absolute;left:50%;bottom:5px;width:25px;height:4px;
-  transform:translateX(-50%);border-radius:5px;
-  background:linear-gradient(180deg,#9eb3c6,#435a70);
-  border:1px solid #172638;box-shadow:0 1px 2px #0008,inset 0 1px #ffffff65;
-  transition:width .28s,background .28s,box-shadow .28s;
+  content:"";position:absolute;left:50%;bottom:5px;width:23px;height:3px;
+  transform:translateX(-50%);border-radius:4px;background:#a9bdd0;
+  box-shadow:inset 0 1px #ffffff66,0 1px 2px #06111f99;
 }
 nav.tabs button[data-tab]:hover:not(.active){
-  transform:translateY(-3px) translateZ(8px);
-  border-color:#7695b0;color:#f1f7fc;
+  transform:translateY(-3px) translateZ(5px);color:#fff;border-color:#a9c5df;
 }
 nav.tabs button[data-tab].active{
-  z-index:2;color:#eaffff;border-color:#65d8c0;border-top-color:#c2fff0;
-  background:linear-gradient(180deg,#39756f 0%,#20504e 16%,#153a3c 100%);
-  box-shadow:inset 0 2px 0 #e1fff044,inset 0 -7px 12px #061c245e,0 5px 0 #0a2029,0 12px 18px #02091480;
+  z-index:3;color:#f2fffc;border-color:#79d9c7;
+  background:linear-gradient(180deg,#a3d8cc 0%,#438f83 9%,#23645e 100%);
+  box-shadow:inset 0 2px 0 #ffffff70,inset 0 -7px 10px #0a343b66,3px 0 8px #02091470;
 }
 nav.tabs button[data-tab].drawer-open{
-  transform:translateY(-7px) translateZ(34px) rotateX(-5deg);
-  box-shadow:inset 0 2px 0 #e1fff055,inset 0 -7px 12px #061c245e,0 5px 0 #0a2029,0 17px 22px #02091490;
+  transform:translate3d(0,-13px,34px) rotateX(-4deg);
+  box-shadow:inset 0 2px 0 #ffffff70,inset 0 -7px 10px #0a343b66,7px 9px 15px #02091499;
 }
 nav.tabs button[data-tab].active::after{
-  width:34px;background:linear-gradient(180deg,#c7fff2,#55d7bd);
-  box-shadow:0 0 8px #5ce6c5aa,0 1px 3px #0009;
+  width:32px;background:#d2fff2;box-shadow:0 0 7px #7fffe0aa,0 1px 2px #06111f99;
 }
-nav.tabs button[data-tab].drawer-closing{animation:za-drawer-close .3s cubic-bezier(.4,0,.8,.3) both;pointer-events:none}
-nav.tabs button[data-tab].drawer-pulling{animation:za-drawer-pull .56s cubic-bezier(.16,.82,.24,1) both}
-@keyframes za-drawer-close{0%{transform:translateY(-7px) translateZ(34px) rotateX(-5deg)}65%{transform:translateY(2px) translateZ(-12px) rotateX(3deg)}100%{transform:translateY(0) translateZ(0) rotateX(0)}}
-@keyframes za-drawer-pull{0%{transform:translateY(2px) translateZ(-12px) rotateX(3deg)}58%{transform:translateY(-10px) translateZ(42px) rotateX(-7deg)}100%{transform:translateY(-7px) translateZ(34px) rotateX(-5deg)}}
+nav.tabs button[data-tab].drawer-closing{animation:za-file-slide-in .3s cubic-bezier(.4,0,.8,.3) both;pointer-events:none}
+nav.tabs button[data-tab].drawer-pulling{animation:za-file-slide-out .56s cubic-bezier(.16,.82,.24,1) both}
+@keyframes za-file-slide-in{
+  0%{transform:translate3d(0,-13px,34px) rotateX(-4deg)}
+  65%{transform:translate3d(0,3px,-12px) rotateX(2deg)}
+  100%{transform:translate3d(0,0,0) rotateX(0)}
+}
+@keyframes za-file-slide-out{
+  0%{transform:translate3d(0,3px,-12px) rotateX(2deg)}
+  58%{transform:translate3d(0,-17px,42px) rotateX(-6deg)}
+  100%{transform:translate3d(0,-13px,34px) rotateX(-4deg)}
+}
 nav.tabs.is-transitioning button[data-tab]{cursor:wait}
-@media(max-width:850px){
-  nav.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+@media(max-width:850px){nav.tabs button[data-tab]{flex:1 1 22%}}
 @media(max-width:520px){
-  nav.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:16px 9px 11px}
-  nav.tabs button[data-tab]{min-height:49px;font-size:11px}
+  nav.tabs{gap:4px;padding:32px 9px 10px}
+  nav.tabs button[data-tab]{flex:1 1 42%;min-height:48px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
   nav.tabs button[data-tab],nav.tabs button[data-tab].drawer-closing,nav.tabs button[data-tab].drawer-pulling{animation:none!important;transition:none!important;transform:none!important}
