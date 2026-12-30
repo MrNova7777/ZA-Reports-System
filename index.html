@@ -1694,6 +1694,22 @@ nav.tabs.cabinet{
 @media(prefers-reduced-motion:reduce){
   .cabinet .files,.cabinet .file-tab,.cabinet .file-tab.drawer-closing,.cabinet .file-tab.drawer-pulling{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
 }
+
+/* v0.4.5: force readable labels in every hover/idle folder state */
+nav.tabs.cabinet .drawer .files button.file-tab,
+nav.tabs.cabinet .drawer .files button.file-tab:not(.active),
+nav.tabs.cabinet .drawer .files button.file-tab:hover,
+nav.tabs.cabinet .drawer .files button.file-tab:focus-visible{
+  color:#172638!important;
+  -webkit-text-fill-color:#172638!important;
+  text-shadow:0 1px 0 #ffffffcc!important;
+  font-weight:900!important;
+  opacity:1;
+}
+nav.tabs.cabinet .drawer .files button.file-tab.active{
+  color:#12382f!important;
+  -webkit-text-fill-color:#12382f!important;
+}
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
