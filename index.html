@@ -1572,7 +1572,7 @@ nav.tabs.is-transitioning button[data-tab]{cursor:wait}
   nav.tabs button[data-tab],nav.tabs button[data-tab].drawer-closing,nav.tabs button[data-tab].drawer-pulling{animation:none!important;transition:none!important;transform:none!important}
 }
 
-/* v0.4.3: physical two-drawer filing cabinet with seven interactive folders */
+/* v0.4.4: high-contrast folder labels and page-turn pull animation */
 nav.tabs.cabinet{
   width:min(100%,760px);height:330px;margin:38px auto 30px;padding:43px 20px 18px;
   display:flex;flex-direction:column;justify-content:flex-start;gap:10px;
@@ -1630,11 +1630,11 @@ nav.tabs.cabinet{
   display:flex;align-items:center;justify-content:center;padding:15px 7px 9px;
   overflow:visible;border:1px solid #b7b39f;border-bottom:0;border-radius:7px 7px 0 0;
   background:linear-gradient(145deg,#fff9e9 0%,#e8dfc9 58%,#c9bea7 100%);
-  color:#263548;font-size:12px;font-weight:800;line-height:1.2;text-align:center;
-  white-space:normal;text-shadow:0 1px 0 #fff9;
+  color:#172638!important;font-size:12px;font-weight:900;line-height:1.2;text-align:center;
+  white-space:normal;text-shadow:0 1px 0 #ffffffaa!important;
   box-shadow:inset 0 2px 0 #fff,2px 0 5px #0003;
-  transform:translate3d(0,58px,-20px) rotateX(-9deg) scale(.94);
-  transform-origin:50% 100%;opacity:.2;cursor:pointer;
+  transform:translate3d(0,58px,-20px) rotateY(78deg) rotateX(-5deg) scale(.94);
+  transform-origin:0% 50%;backface-visibility:visible;opacity:.2;cursor:pointer;
   transition:transform .5s cubic-bezier(.18,.82,.22,1),opacity .28s ease,filter .25s ease,box-shadow .25s ease;
 }
 .cabinet .file-tab::before{
@@ -1645,11 +1645,11 @@ nav.tabs.cabinet{
 .cabinet .file-tab:nth-child(even){background:linear-gradient(145deg,#f2f5fa 0%,#d8e1eb 60%,#b9c7d5 100%);border-color:#aab9c8}
 .cabinet .file-tab:nth-child(even)::before{background:linear-gradient(180deg,#f2f5fa,#d8e1eb);border-color:#aab9c8}
 .cabinet:hover .file-tab,.cabinet:focus-within .file-tab{
-  transform:translate3d(0,0,0) rotateX(0) scale(1);opacity:1;
+  transform:translate3d(0,0,0) rotateY(0deg) rotateX(0) scale(1);opacity:1;
 }
 .cabinet .file-tab:hover:not(.active){
   z-index:6;filter:brightness(1.08);
-  transform:translate3d(0,-9px,22px) rotateX(-3deg) scale(1.035);
+  transform:translate3d(0,-9px,22px) rotateY(-3deg) rotateX(-3deg) scale(1.035);
   box-shadow:inset 0 2px 0 #fff,0 12px 18px #02071188;
 }
 .cabinet .file-tab.active,.cabinet .file-tab.active.drawer-open{
@@ -1657,20 +1657,21 @@ nav.tabs.cabinet{
   background:linear-gradient(150deg,#d9fff0 0%,#8bd9bd 52%,#4c9d88 100%);
   color:#12382f;
   box-shadow:inset 0 2px 0 #fff,0 13px 22px #020711a6,0 0 18px #65d9b54a;
-  transform:translate3d(0,-18px,54px) rotateX(-4deg) scale(1.055);opacity:1;
+  transform:translate3d(0,-18px,54px) rotateY(-4deg) rotateX(-4deg) scale(1.055);opacity:1;
 }
 .cabinet .file-tab.active::before{background:linear-gradient(180deg,#d9fff0,#8bd9bd);border-color:#75d9bd}
 .cabinet .file-tab.drawer-closing{animation:za-file-slide-in .3s cubic-bezier(.4,0,.8,.3) both;pointer-events:none}
 .cabinet .file-tab.drawer-pulling{animation:za-file-slide-out .56s cubic-bezier(.16,.82,.24,1) both}
 @keyframes za-file-slide-in{
-  0%{transform:translate3d(0,-18px,54px) rotateX(-4deg) scale(1.055);opacity:1}
-  65%{transform:translate3d(0,7px,-12px) rotateX(3deg) scale(.98);opacity:1}
-  100%{transform:translate3d(0,58px,-20px) rotateX(-9deg) scale(.94);opacity:.2}
+  0%{transform:translate3d(0,-18px,54px) rotateY(-4deg) rotateX(-4deg) scale(1.055);opacity:1}
+  35%{transform:translate3d(0,-14px,42px) rotateY(-48deg) rotateX(-3deg) scale(1.04);opacity:1}
+  100%{transform:translate3d(0,58px,-20px) rotateY(78deg) rotateX(-5deg) scale(.94);opacity:.2}
 }
 @keyframes za-file-slide-out{
-  0%{transform:translate3d(0,58px,-20px) rotateX(-9deg) scale(.94);opacity:.2}
-  58%{transform:translate3d(0,-25px,68px) rotateX(-7deg) scale(1.09);opacity:1}
-  100%{transform:translate3d(0,-18px,54px) rotateX(-4deg) scale(1.055);opacity:1}
+  0%{transform:translate3d(0,58px,-20px) rotateY(78deg) rotateX(-5deg) scale(.94);opacity:.2}
+  35%{transform:translate3d(0,18px,18px) rotateY(42deg) rotateX(-4deg) scale(.98);opacity:1}
+  72%{transform:translate3d(0,-25px,68px) rotateY(-8deg) rotateX(-7deg) scale(1.09);opacity:1}
+  100%{transform:translate3d(0,-18px,54px) rotateY(-4deg) rotateX(-4deg) scale(1.055);opacity:1}
 }
 .cabinet.is-transitioning .file-tab{cursor:wait}
 @media(max-width:760px){
