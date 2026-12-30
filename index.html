@@ -1908,6 +1908,186 @@ body>header,body>main,body>footer{position:relative;z-index:3}
 @media(prefers-reduced-motion:reduce){#za-login-stars{opacity:.65}}
 @media print{#za-login-stars{display:none!important}}
 
+
+
+/* v0.4.9: deep-space palette across cabinet, folders, navigation and form controls */
+:root{
+  --space-ink:#070b1c;
+  --space-navy:#0c1530;
+  --space-indigo:#17234a;
+  --space-violet:#39265f;
+  --space-cyan:#66e5ff;
+  --space-blue:#6aa8ff;
+  --space-lilac:#c2a4ff;
+  --space-text:#edf4ff;
+  --field-bg:#101a38;
+  --field-bg-hover:#17264a;
+  --field-border:#40547f;
+  --field-focus:#72ddff;
+  --tab-bg:#111a36;
+}
+/* The cabinet becomes a midnight-metal console with a restrained nebula rim. */
+nav.tabs.cabinet{
+  border-color:#52618e;
+  background:
+    radial-gradient(ellipse at 50% 0%,#51417d66 0%,transparent 52%),
+    linear-gradient(145deg,#111a36 0%,#080f23 48%,#17132f 100%);
+  box-shadow:
+    inset 0 0 0 4px #7184b044,
+    inset 0 12px 28px #020615,
+    inset 0 -16px 28px #030716,
+    0 0 0 1px #8e9ed044,
+    0 24px 55px #020511d9,
+    0 0 28px #5b62c033;
+}
+nav.tabs.cabinet .cabinet-brand{
+  color:#d8e8ff;
+  text-shadow:0 0 8px #73cfff88,0 0 18px #8b78ff66;
+}
+nav.tabs.cabinet .drawer{
+  border-color:#090e22;
+  background:linear-gradient(180deg,#080d1d 0%,#121b38 54%,#080e20 100%);
+  box-shadow:
+    inset 0 13px 20px #020513,
+    inset 0 0 0 3px #485782,
+    0 3px 6px #000c,
+    0 0 16px #647bce22;
+}
+nav.tabs.cabinet .drawer::before{
+  border-color:#090f24;
+  background:
+    radial-gradient(ellipse at 50% 0%,#3c477a66,transparent 70%),
+    linear-gradient(180deg,#080e20,#172344 72%,#202c50);
+  box-shadow:inset 0 12px 18px #000c,inset 0 -3px 8px #8daaff25;
+}
+nav.tabs.cabinet .drawer::after{
+  border-color:#9baed4;
+  border-bottom-color:#090f20;
+  background:
+    linear-gradient(180deg,#a8b8d6 0%,#657da8 8%,#34466f 43%,#1a2546 100%);
+  box-shadow:inset 0 2px 0 #ffffff55,inset 0 -8px 13px #071020bb,0 9px 15px #000c;
+}
+nav.tabs.cabinet .drawer .wrapper label{
+  color:#111a36;
+  background:linear-gradient(180deg,#e0eaff 0%,#a8bde5 52%,#6c83b4 100%);
+  border-color:#d6e3ff;
+  box-shadow:inset 0 1px 3px #fff, inset 0 -2px 4px #18264a88,0 3px 8px #000c;
+}
+nav.tabs.cabinet .drawer .handle{
+  background:linear-gradient(180deg,#e4efff 0%,#8098c4 45%,#354b78 100%);
+  border:1px solid #c2d4f3;
+  box-shadow:0 3px 8px #000d,inset 0 1px 1px #fff;
+}
+/* Seven folders use coordinated cosmic hues, with clear dark lettering. */
+nav.tabs.cabinet .file-tab{
+  color:#101a38!important;
+  -webkit-text-fill-color:#101a38!important;
+  border:1px solid #dce8ff;
+  border-top:4px solid #72dcff;
+  border-radius:8px 8px 3px 3px;
+  background:linear-gradient(155deg,#d8f5ff 0%,#8ec9ee 42%,#648bd0 100%);
+  box-shadow:inset 0 2px 0 #ffffffd9,2px 0 7px #0007,0 7px 12px #0007;
+  text-shadow:0 1px 0 #ffffffa8;
+}
+nav.tabs.cabinet .file-tab:nth-child(2){
+  background:linear-gradient(155deg,#e5dcff,#b5a0f0 48%,#8171c9);
+  border-top-color:#c4a7ff;
+}
+nav.tabs.cabinet .file-tab:nth-child(3){
+  background:linear-gradient(155deg,#d5fff5,#8cdbc9 48%,#56a99f);
+  border-top-color:#79f0d5;
+}
+nav.tabs.cabinet .file-tab:nth-child(4){
+  background:linear-gradient(155deg,#d9e9ff,#9bb9ed 48%,#6688ca);
+  border-top-color:#83baff;
+}
+nav.tabs.cabinet .file-tab:nth-child(5){
+  background:linear-gradient(155deg,#f0e0ff,#c6a3eb 48%,#9674c9);
+  border-top-color:#d6aaff;
+}
+nav.tabs.cabinet .file-tab:nth-child(6){
+  background:linear-gradient(155deg,#ffe4f4,#e9a9d4 48%,#b979b2);
+  border-top-color:#ffafe2;
+}
+nav.tabs.cabinet .file-tab:nth-child(7){
+  background:linear-gradient(155deg,#fff0d9,#e9c18a 48%,#bd925c);
+  border-top-color:#ffd18c;
+}
+nav.tabs.cabinet .file-tab.active,
+nav.tabs.cabinet .file-tab.drawer-open{
+  color:#07142d!important;
+  -webkit-text-fill-color:#07142d!important;
+  filter:brightness(1.12) saturate(1.12);
+  border-color:#f1f8ff;
+  box-shadow:inset 0 2px 0 #fff,0 0 0 2px #73dcff99,0 0 22px #69cfff88,0 12px 20px #0009;
+}
+nav.tabs.cabinet .file-tab:hover,
+nav.tabs.cabinet .file-tab:focus-visible{
+  filter:brightness(1.13) saturate(1.12);
+  box-shadow:inset 0 2px 0 #fff,0 0 0 2px #a9baff99,0 0 18px #77dfff88,0 9px 16px #0009;
+}
+/* The rest of the app uses the same midnight-blue / nebula-cyan language. */
+.card,.auth-screen{
+  background:
+    radial-gradient(ellipse at 100% 0%,#34336a33,transparent 48%),
+    linear-gradient(150deg,#172344 0%,#101a35 58%,#0d162d 100%);
+  border-color:#354b78;
+}
+.card:focus-within{border-color:#657fc0;box-shadow:0 0 0 1px #7c9fff33,0 12px 30px #02061566}
+input,textarea,select,.session-panel select{
+  color:#edf4ff;
+  background-color:#0b1430;
+  background-image:linear-gradient(180deg,#172447,#0d1732);
+  border-color:#405786;
+  box-shadow:inset 0 1px 0 #dce8ff0c,0 3px 9px #02061555;
+}
+input:hover,textarea:hover,select:hover{
+  border-color:#687fc0;
+  background-color:#142143;
+  box-shadow:inset 0 1px 0 #fff1,0 0 12px #637ee522;
+}
+input:focus,textarea:focus,select:focus,
+input:focus-visible,textarea:focus-visible,select:focus-visible{
+  border-color:#72ddff;
+  background-color:#142143;
+  box-shadow:0 0 0 3px #66cfff2b,inset 0 1px 0 #fff1,0 0 16px #56cfff22;
+}
+input::placeholder,textarea::placeholder{color:#879bc6}
+select option,select optgroup{background:#111d3c;color:#edf4ff}
+select option:checked{background:#344a7d;color:#fff}
+label{color:#b9c9e9}
+.tabs:not(.cabinet){
+  background:linear-gradient(145deg,#111b38,#090f24);
+  border-color:#40527e;
+}
+.tabs:not(.cabinet) button{color:#aebfe0}
+.tabs:not(.cabinet) button:hover{background:#202d55;color:#f2f7ff;border-color:#627bb4}
+.tabs:not(.cabinet) button.active{
+  color:#eafaff;
+  border-color:#70cdec;
+  background:linear-gradient(135deg,#284a70,#3b376b);
+  box-shadow:inset 0 1px 0 #fff2,0 0 16px #65cfff33;
+}
+button:not(.primary):not(.danger){
+  background:linear-gradient(145deg,#1c2b50,#111b36);
+  border-color:#405783;
+}
+button:not(.primary):not(.danger):hover{
+  border-color:#73cfff;
+  box-shadow:0 0 14px #66cfff33;
+}
+button.primary{
+  background:linear-gradient(135deg,#8cecff,#6caeff 55%,#a98cff);
+  border-color:#a4eaff;
+  color:#09152e;
+  box-shadow:inset 0 1px 0 #fff9,0 4px 16px #63cfff33;
+}
+button.danger{background:linear-gradient(135deg,#512d57,#3d243f);border-color:#98618f}
+:focus-visible{outline-color:#83e5ff}
+@media(prefers-reduced-motion:reduce){
+  nav.tabs.cabinet .file-tab,input,textarea,select,button{transition:none}
+}
+
 </style>
 </head>
 <body><canvas id="za-login-stars" aria-hidden="true"></canvas><section id="loginScreen" class="auth-screen">
