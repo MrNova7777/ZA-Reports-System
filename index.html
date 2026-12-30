@@ -2154,11 +2154,10 @@ nav.tabs.cabinet .drawer .handle{
 </style>
 <style>
 /* v0.4.12: animated planetary fly-through behind the rotating Earth */
-body{background-color:#000;background-image:url("https://xanmia.github.io/Light-Speed-Ready/images/starb.png");background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
-#za-flight-background{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;opacity:.92}
+body{background-color:#050a18;background-image:radial-gradient(ellipse at 50% 45%,#142747 0%,#091326 52%,#030711 100%);background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+#za-flight-background{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;opacity:1}
 #za-earth-background{z-index:1}
 #za-login-stars{z-index:2}
-#za-flight-background{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;opacity:.92}
 @media print{#za-flight-background{display:none!important}}
 </style>
 </head>
@@ -2422,10 +2421,10 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
       const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;
       const glowContext=glowCanvas.getContext('2d');
       const glow=glowContext.createRadialGradient(32,32,0,32,32,32);
-      glow.addColorStop(0,'rgba(255,255,255,1)');glow.addColorStop(.18,'rgba(225,240,255,.95)');glow.addColorStop(.48,'rgba(175,210,255,.35)');glow.addColorStop(1,'rgba(150,195,255,0)');
+      glow.addColorStop(0,'rgba(255,255,255,1)');glow.addColorStop(.12,'rgba(235,247,255,1)');glow.addColorStop(.38,'rgba(170,215,255,.72)');glow.addColorStop(.72,'rgba(105,175,255,.22)');glow.addColorStop(1,'rgba(80,145,255,0)');
       glowContext.fillStyle=glow;glowContext.fillRect(0,0,64,64);
       const glowTexture=new THREE.CanvasTexture(glowCanvas);
-      const starMaterial=new THREE.PointsMaterial({color:0xffffff,map:glowTexture,size:3.2,transparent:true,opacity:.9,alphaTest:.025,sizeAttenuation:false,depthWrite:false});
+      const starMaterial=new THREE.PointsMaterial({color:0xffffff,map:glowTexture,size:5.2,transparent:true,opacity:1,alphaTest:.003,sizeAttenuation:false,depthWrite:false});
       flightStars=new THREE.Points(starGeometry,starMaterial);flightScene.add(flightStars);
     }catch(flightError){console.warn('ZA Reports planetary fly-through could not start:',flightError);if(flightRenderer)flightRenderer.dispose();flightCanvas.remove();flightRenderer=null;}
       const scene=new THREE.Scene();
@@ -2478,7 +2477,7 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
               flightCamera.position.x=Math.sin(now*.00032)*4.5;
               flightCamera.position.y=Math.sin(now*.00023)*1.35;
               flightCamera.rotation.set(0,0,0);
-              flightStars.position.z+=delta*34;
+              flightStars.position.z+=delta*72;
               if(flightStars.position.z>80)flightStars.position.z=-820;
             }
             flightRenderer.render(flightScene,flightCamera);
