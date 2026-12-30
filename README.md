@@ -1,3 +1,11 @@
+## Version 0.4.7 deeper cabinet drawer construction
+
+- Added visibly recessed dark drawer cavities with inner bevels.
+- Added substantial raised drawer fronts with metallic faces, lower depth and cast shadows.
+- Drawers now pull substantially forward in perspective on hover/focus instead of shifting only a few pixels.
+- Preserved folder reveal timing, page-turn selection, navigation and login-card animation.
+- Service-worker cache refreshed to `za-reports-v61`.
+
 ## Version 0.4.6 sequential cabinet opening
 
 - On hover or keyboard focus, the cabinet drawers slide outward first.
