@@ -1769,6 +1769,118 @@ nav.tabs.cabinet:focus-within .file-tab{
   }
   nav.tabs.cabinet .file-tab{transition-delay:0s}
 }
+
+/* v0.4.7: give each drawer a recessed cavity and a substantial pull-out front */
+nav.tabs.cabinet{
+  perspective:850px;
+  perspective-origin:50% 42%;
+  background:
+    linear-gradient(180deg,#0b1420 0%,#111e2d 100%);
+  box-shadow:
+    inset 0 0 0 5px #435a70,
+    inset 0 12px 22px #050b14,
+    inset 0 -18px 25px #050b14,
+    0 28px 52px #020711c9;
+}
+nav.tabs.cabinet .drawer{
+  position:relative;
+  overflow:visible;
+  background:linear-gradient(180deg,#080f19 0%,#101b29 100%);
+  border:2px solid #080d15;
+  border-radius:4px;
+  box-shadow:
+    inset 0 13px 20px #020711,
+    inset 0 0 0 3px #34485d,
+    0 3px 5px #000a;
+  transform:translate3d(0,0,0);
+  transform-style:preserve-3d;
+}
+nav.tabs.cabinet .drawer::before{
+  content:"";
+  position:absolute;left:7px;right:7px;top:6px;height:45%;
+  border:1px solid #080e17;
+  border-radius:2px;
+  background:linear-gradient(180deg,#080f18,#152437 72%,#1d3044);
+  box-shadow:inset 0 12px 18px #000b,inset 0 -3px 6px #6c849b25;
+  pointer-events:none;
+}
+nav.tabs.cabinet .drawer::after{
+  content:"";
+  position:absolute;left:-1px;right:-1px;bottom:-1px;height:58%;
+  border:1px solid #8296aa;
+  border-bottom-color:#070d15;
+  border-radius:3px;
+  background:
+    linear-gradient(180deg,#71849a 0%,#43586e 8%,#2c3e52 42%,#1b2a3b 100%);
+  box-shadow:
+    inset 0 2px 0 #ffffff3b,
+    inset 0 -8px 13px #07111d99,
+    0 9px 15px #000b;
+  transform:translateZ(7px);
+  pointer-events:none;
+  z-index:2;
+}
+nav.tabs.cabinet .wrapper{
+  top:72%;
+  z-index:4;
+  transform:translate(-50%,-50%) translateZ(12px);
+}
+nav.tabs.cabinet .files{
+  z-index:6;
+}
+nav.tabs.cabinet .file-tab{
+  z-index:6;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    2px 0 5px #0005,
+    0 5px 9px #0005;
+}
+nav.tabs.cabinet .drawer-operations .files{top:7px;bottom:auto}
+nav.tabs.cabinet:hover .drawer,
+nav.tabs.cabinet:focus-within .drawer{
+  transform:translate3d(0,8px,118px) scale(1.025);
+  box-shadow:
+    inset 0 13px 20px #020711,
+    inset 0 0 0 3px #34485d,
+    0 24px 34px #000c;
+}
+nav.tabs.cabinet:hover .drawer-management,
+nav.tabs.cabinet:focus-within .drawer-management{
+  transform:translate3d(0,8px,132px) scale(1.025);
+  transition-delay:.12s;
+}
+nav.tabs.cabinet:hover .drawer-operations,
+nav.tabs.cabinet:focus-within .drawer-operations{
+  transition-delay:0s;
+}
+nav.tabs.cabinet:hover .drawer::after,
+nav.tabs.cabinet:focus-within .drawer::after{
+  box-shadow:
+    inset 0 2px 0 #ffffff55,
+    inset 0 -8px 13px #07111d99,
+    0 18px 25px #000d;
+}
+nav.tabs.cabinet .drawer .wrapper label{
+  background:linear-gradient(180deg,#c4d0dc 0%,#8799aa 55%,#5b6d7f 100%);
+  border-color:#c5d1dc;
+  box-shadow:inset 0 1px 3px #fff9,inset 0 -2px 4px #17243488,0 3px 6px #000b;
+}
+nav.tabs.cabinet .drawer .handle{
+  height:9px;
+  box-shadow:0 3px 7px #000c,inset 0 1px 1px #fff;
+}
+@media(hover:none){
+  nav.tabs.cabinet .drawer,
+  nav.tabs.cabinet .drawer-operations,
+  nav.tabs.cabinet .drawer-management{
+    transform:none;
+    transition-delay:0s;
+  }
+  nav.tabs.cabinet .drawer::after{transform:translateZ(7px)}
+}
+@media(prefers-reduced-motion:reduce){
+  nav.tabs.cabinet .drawer{transform:none!important}
+}
 </style>
 </head>
 <body><section id="loginScreen" class="auth-screen">
