@@ -1,3 +1,11 @@
+## Version 0.4.6 sequential cabinet opening
+
+- On hover or keyboard focus, the cabinet drawers slide outward first.
+- The folder stacks reveal only after the drawer-opening motion, with a short stagger between drawers.
+- Touch devices retain immediately accessible folders.
+- Existing folder selection, page-turn animation and navigation are preserved.
+- Service-worker cache refreshed to `za-reports-v60`.
+
 ## Version 0.4.4 folder page-turn animation
 
 - Increased contrast and weight of all seven folder labels for clear readability.
