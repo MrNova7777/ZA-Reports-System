@@ -2412,7 +2412,7 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
       flightRenderer.setSize(window.innerWidth,window.innerHeight);
       flightScene=new THREE.Scene();
       flightCamera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,.01,1000);
-      flightCamera.position.set(-10,0,2);
+      flightCamera.position.set(0,0,0);
       flightScene.add(new THREE.AmbientLight(0x777777));
       const flightLight=new THREE.DirectionalLight(0xffffff,1.15);
       flightLight.position.set(-7,5,5);flightScene.add(flightLight);
@@ -2422,14 +2422,14 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
         sphere.position.set(position[0],position[1],position[2]);sphere.userData.spin=name==='Jupiter' ? 0.0015 : 0.0025;
         flightScene.add(sphere);flightPlanets.push(sphere);
       };
-      makePlanet('Mercury',3,0x9b8878,[-10,18,-70],18);
-      makePlanet('Venus',4,0xcda987,[2,0,29],24);
-      makePlanet('Jupiter',7,0xc89b70,[1,-4,-24],12);
-      const starPositions=new Float32Array(40000*3);
-      for(let i=0;i<40000;i++){starPositions[i*3]=Math.random()*40-20;starPositions[i*3+1]=Math.random()*7-3.5;starPositions[i*3+2]=Math.random()*7-3.5;}
+      makePlanet('Mercury',3,0x9b8878,[-13,15,-150],18);
+      makePlanet('Venus',4,0xcda987,[15,-7,-105],24);
+      makePlanet('Jupiter',7,0xc89b70,[3,-13,-285],12);
+      const starPositions=new Float32Array(1800*3);
+      for(let i=0;i<1800;i++){starPositions[i*3]=Math.random()*520-260;starPositions[i*3+1]=Math.random()*300-150;starPositions[i*3+2]=-80-Math.random()*820;}
       const starGeometry=new THREE.BufferGeometry();
       starGeometry.setAttribute('position',new THREE.BufferAttribute(starPositions,3));
-      const starMaterial=new THREE.PointsMaterial({color:0xdceaff,size:.045,transparent:true,opacity:.9,sizeAttenuation:true});
+      const starMaterial=new THREE.PointsMaterial({color:0xdceaff,size:.85,transparent:true,opacity:.78,sizeAttenuation:true,depthWrite:false});
       flightStars=new THREE.Points(starGeometry,starMaterial);flightScene.add(flightStars);
     }catch(flightError){console.warn('ZA Reports planetary fly-through could not start:',flightError);if(flightRenderer)flightRenderer.dispose();flightCanvas.remove();zoomControl.remove();flightRenderer=null;}
       const scene=new THREE.Scene();
@@ -2478,19 +2478,13 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
             const delta=Math.min(.05,(now-(flightLast||now))/1000||1/60);flightLast=now;
             if(!reducedMotion){
               flightPlanets.forEach(p=>p.rotation.y+=p.userData.spin*delta*60);
-              if(!flightTurning){
-                flightCamera.position.x+=flightDirection*.17*delta*60;
-                if(flightDirection>0&&flightCamera.position.x>=10){flightCamera.position.x=10;flightTurning=true;}
-                if(flightDirection<0&&flightCamera.position.x<=-10){flightCamera.position.x=-10;flightTurning=true;}
-              }else{
-                const target=flightDirection>0?Math.PI:0;
-                const diff=target-flightCamera.rotation.y;
-                flightCamera.rotation.y+=Math.sign(diff)*Math.min(Math.abs(diff),.045*delta*60);
-                if(Math.abs(diff)<.05){flightCamera.rotation.y=target;flightDirection*=-1;flightTurning=false;}
-              }
+              /* Gentle camera drift only: no abrupt 180-degree turns or runaway movement. */
+              flightCamera.position.x=Math.sin(now*.00016)*2.4;
+              flightCamera.position.y=Math.sin(now*.00011)*.65;
+              flightCamera.rotation.set(0,0,0);
             }
-            if(flightZooming)flightCamera.position.z=Math.max(-3,flightCamera.position.z-.10);
-            else flightCamera.position.z=Math.min(2,flightCamera.position.z+.06);
+            if(flightZooming)flightCamera.position.z=Math.max(-18,flightCamera.position.z-.035*delta*60);
+            else flightCamera.position.z=Math.min(0,flightCamera.position.z+.025*delta*60);
             flightRenderer.render(flightScene,flightCamera);
           }
         }
