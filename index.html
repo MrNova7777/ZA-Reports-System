@@ -2136,22 +2136,22 @@ body>header,body>main,body>footer{position:relative;z-index:2}
       renderer.setSize(window.innerWidth,window.innerHeight);
       const scene=new THREE.Scene();
       const camera=new THREE.PerspectiveCamera(45,window.innerWidth/window.innerHeight,1,1000);
-      camera.position.z=150;
+      camera.position.z=220;
 
       const loader=new THREE.TextureLoader();
       const earthTexture=loader.load('https://i.postimg.cc/ry0pcyyZ/earth.jpg');
       const earthBump=loader.load('https://i.postimg.cc/mgrJfkBt/bump.jpg');
       const earthSpecular=loader.load('https://i.postimg.cc/R06YhY3m/spec.jpg');
       earth=new THREE.Mesh(
-        new THREE.SphereGeometry(39,48,48),
+        new THREE.SphereGeometry(78,64,64),
         new THREE.MeshPhongMaterial({shininess:40,bumpScale:1,map:earthTexture,bumpMap:earthBump,specularMap:earthSpecular})
       );
-      earth.position.x=window.innerWidth<760?24:47;
+      earth.position.x=window.innerWidth<760?0:75;
       scene.add(earth);
 
       const cloudTexture=loader.load('https://i.postimg.cc/k4WhFtFh/cloud.png');
       cloud=new THREE.Mesh(
-        new THREE.SphereGeometry(40,48,48),
+        new THREE.SphereGeometry(80,64,64),
         new THREE.MeshBasicMaterial({shininess:10,map:cloudTexture,transparent:true,opacity:.8,depthWrite:false})
       );
       cloud.position.x=earth.position.x;
