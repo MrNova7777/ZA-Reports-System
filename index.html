@@ -2419,7 +2419,7 @@ body{background-color:#000;background-image:url("https://xanmia.github.io/Light-
       const makePlanet=(name,radius,colour,position,roughness)=>{
         const material=new THREE.MeshPhongMaterial({color:colour,shininess:roughness});
         const sphere=new THREE.Mesh(new THREE.SphereGeometry(radius,36,28),material);
-        sphere.position.set(position[0],position[1],position[2]);sphere.userData.spin=name==='Jupiter'?.0015:.0025;
+        sphere.position.set(position[0],position[1],position[2]);sphere.userData.spin=name==='Jupiter' ? 0.0015 : 0.0025;
         flightScene.add(sphere);flightPlanets.push(sphere);
       };
       makePlanet('Mercury',3,0x9b8878,[-10,18,-70],18);
