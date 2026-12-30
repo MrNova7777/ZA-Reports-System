@@ -2088,6 +2088,69 @@ button.danger{background:linear-gradient(135deg,#512d57,#3d243f);border-color:#9
   nav.tabs.cabinet .file-tab,input,textarea,select,button{transition:none}
 }
 
+
+
+/* v0.4.10: replace rainbow folder colours with a restrained earthy kraft palette */
+nav.tabs.cabinet .file-tab,
+nav.tabs.cabinet .file-tab:nth-child(2),
+nav.tabs.cabinet .file-tab:nth-child(3),
+nav.tabs.cabinet .file-tab:nth-child(4),
+nav.tabs.cabinet .file-tab:nth-child(5),
+nav.tabs.cabinet .file-tab:nth-child(6),
+nav.tabs.cabinet .file-tab:nth-child(7){
+  color:#302116!important;
+  -webkit-text-fill-color:#302116!important;
+  border:1px solid #c6a77d;
+  border-top:4px solid #9b7047;
+  background:linear-gradient(155deg,#ead9bd 0%,#d2b58b 48%,#b18b60 100%);
+  box-shadow:inset 0 2px 0 #fff9,2px 0 7px #0007,0 7px 12px #0007;
+  text-shadow:0 1px 0 #fff8;
+}
+/* Gentle variation like real manila folders, not a rainbow of unrelated hues. */
+nav.tabs.cabinet .file-tab:nth-child(2),
+nav.tabs.cabinet .file-tab:nth-child(5){
+  background:linear-gradient(155deg,#e6d4b6 0%,#cdb18a 50%,#a98258 100%);
+  border-top-color:#89613f;
+}
+nav.tabs.cabinet .file-tab:nth-child(3),
+nav.tabs.cabinet .file-tab:nth-child(6){
+  background:linear-gradient(155deg,#dfc9a7 0%,#c4a17a 50%,#9c7652 100%);
+  border-top-color:#78583b;
+}
+nav.tabs.cabinet .file-tab:nth-child(4),
+nav.tabs.cabinet .file-tab:nth-child(7){
+  background:linear-gradient(155deg,#efe1c8 0%,#d8c09b 50%,#b39168 100%);
+  border-top-color:#a17b50;
+}
+nav.tabs.cabinet .file-tab.active,
+nav.tabs.cabinet .file-tab.drawer-open{
+  color:#24170e!important;
+  -webkit-text-fill-color:#24170e!important;
+  filter:brightness(1.1);
+  border-color:#f0dfc2;
+  box-shadow:inset 0 2px 0 #fff,0 0 0 2px #b88b5a99,0 0 18px #b88b5a66,0 12px 20px #0009;
+}
+nav.tabs.cabinet .file-tab:hover,
+nav.tabs.cabinet .file-tab:focus-visible{
+  filter:brightness(1.12);
+  box-shadow:inset 0 2px 0 #fff,0 0 0 2px #c5a47799,0 0 14px #b88b5a66,0 9px 16px #0009;
+}
+/* Warm brushed-bronze details tie the cabinet to its folders while retaining the space setting. */
+nav.tabs.cabinet .drawer::after{
+  border-color:#b69a76;
+  border-bottom-color:#17110b;
+  background:linear-gradient(180deg,#c2ad8b 0%,#8c7558 9%,#554532 46%,#30271e 100%);
+}
+nav.tabs.cabinet .drawer .wrapper label{
+  color:#2a1d12;
+  background:linear-gradient(180deg,#eadcc3 0%,#cbb28e 55%,#9c805d 100%);
+  border-color:#e7d4b3;
+}
+nav.tabs.cabinet .drawer .handle{
+  background:linear-gradient(180deg,#e6d1aa 0%,#ad8b5c 48%,#705333 100%);
+  border-color:#d5bd96;
+}
+
 </style>
 </head>
 <body><canvas id="za-login-stars" aria-hidden="true"></canvas><section id="loginScreen" class="auth-screen">
