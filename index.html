@@ -2152,6 +2152,16 @@ nav.tabs.cabinet .drawer .handle{
 }
 
 </style>
+<style>
+/* v0.4.12: animated planetary fly-through behind the rotating Earth */
+body{background-color:#000;background-image:url("https://xanmia.github.io/Light-Speed-Ready/images/starb.png");background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+#za-flight-background{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;opacity:.92}
+#za-earth-background{z-index:1}
+#za-login-stars{z-index:2}
+#dir{position:fixed;right:12px;top:12px;z-index:4;min-width:100px;padding:7px 10px;background:rgba(255,255,255,.58);border:1px solid rgba(210,230,255,.55);border-radius:5px;color:#111;font: bold 12px "Times New Roman",serif;text-align:center;opacity:.72;cursor:pointer;user-select:none;pointer-events:auto}
+#dir:hover,#dir:focus-visible{opacity:.95;outline:2px solid #8edfff;outline-offset:2px}
+@media print{#za-flight-background,#dir{display:none!important}}
+</style>
 </head>
 <body><canvas id="za-login-stars" aria-hidden="true"></canvas><section id="loginScreen" class="auth-screen">
   <div class="auth-topline"><span class="auth-status-dot"></span> ZA REPORTS <span class="auth-topline-note">FLEET OPERATIONS PLATFORM</span></div>
@@ -2381,6 +2391,47 @@ nav.tabs.cabinet .drawer .handle{
       renderer.setClearColor(0x000000,0);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
       renderer.setSize(window.innerWidth,window.innerHeight);
+    let flightRenderer=null,flightCamera=null,flightScene=null,flightStars=null,flightPlanets=[],flightDirection=1,flightTurning=false,flightZooming=false,flightLast=0;
+    const flightCanvas=document.createElement('canvas');
+    flightCanvas.id='za-flight-background';
+    flightCanvas.setAttribute('aria-hidden','true');
+    document.body.appendChild(flightCanvas);
+    const zoomControl=document.createElement('div');
+    zoomControl.id='dir';zoomControl.textContent='Click to Zoom';zoomControl.setAttribute('role','button');zoomControl.setAttribute('tabindex','0');zoomControl.setAttribute('aria-label','Hold to zoom through space');
+    document.body.appendChild(zoomControl);
+    const beginZoom=e=>{e.preventDefault();flightZooming=true;};
+    const endZoom=()=>{flightZooming=false;};
+    zoomControl.addEventListener('pointerdown',beginZoom);
+    window.addEventListener('pointerup',endZoom);
+    zoomControl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flightZooming=true;}});
+    zoomControl.addEventListener('keyup',endZoom);
+    try{
+      flightRenderer=new THREE.WebGLRenderer({canvas:flightCanvas,alpha:true,antialias:false,powerPreference:'low-power'});
+      flightRenderer.setClearColor(0x000000,0);
+      flightRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
+      flightRenderer.setSize(window.innerWidth,window.innerHeight);
+      flightScene=new THREE.Scene();
+      flightCamera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,.01,1000);
+      flightCamera.position.set(-10,0,2);
+      flightScene.add(new THREE.AmbientLight(0x777777));
+      const flightLight=new THREE.DirectionalLight(0xffffff,1.15);
+      flightLight.position.set(-7,5,5);flightScene.add(flightLight);
+      const makePlanet=(name,radius,colour,position,roughness)=>{
+        const material=new THREE.MeshPhongMaterial({color:colour,shininess:roughness});
+        const sphere=new THREE.Mesh(new THREE.SphereGeometry(radius,36,28),material);
+        sphere.position.set(position[0],position[1],position[2]);sphere.userData.spin=name==='Jupiter'?.0015:.0025;
+        flightScene.add(sphere);flightPlanets.push(sphere);
+      };
+      makePlanet('Mercury',3,0x9b8878,[-10,18,-70],18);
+      makePlanet('Venus',4,0xcda987,[2,0,29],24);
+      makePlanet('Jupiter',7,0xc89b70,[1,-4,-24],12);
+      const starPositions=new Float32Array(40000*3);
+      for(let i=0;i<40000;i++){starPositions[i*3]=Math.random()*40-20;starPositions[i*3+1]=Math.random()*7-3.5;starPositions[i*3+2]=Math.random()*7-3.5;}
+      const starGeometry=new THREE.BufferGeometry();
+      starGeometry.setAttribute('position',new THREE.BufferAttribute(starPositions,3));
+      const starMaterial=new THREE.PointsMaterial({color:0xdceaff,size:.045,transparent:true,opacity:.9,sizeAttenuation:true});
+      flightStars=new THREE.Points(starGeometry,starMaterial);flightScene.add(flightStars);
+    }catch(flightError){console.warn('ZA Reports planetary fly-through could not start:',flightError);if(flightRenderer)flightRenderer.dispose();flightCanvas.remove();zoomControl.remove();flightRenderer=null;}
       const scene=new THREE.Scene();
       const camera=new THREE.PerspectiveCamera(45,window.innerWidth/window.innerHeight,1,1000);
       camera.position.z=220;
@@ -2417,12 +2468,31 @@ nav.tabs.cabinet .drawer .handle{
         cloud.position.x=earth.position.x;
         renderer.setSize(window.innerWidth,window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+        if(flightRenderer){flightCamera.aspect=window.innerWidth/window.innerHeight;flightCamera.updateProjectionMatrix();flightRenderer.setSize(window.innerWidth,window.innerHeight);flightRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));}
       };
-      const animate=()=>{
+      const animate=(now=0)=>{
         frame=requestAnimationFrame(animate);
-        if(!reducedMotion&&!document.hidden){
-          earth.rotation.y+=.001;
-          cloud.rotation.y+=.001;
+        if(!document.hidden){
+          if(!reducedMotion){earth.rotation.y+=.001;cloud.rotation.y+=.001;}
+          if(flightRenderer&&flightCamera){
+            const delta=Math.min(.05,(now-(flightLast||now))/1000||1/60);flightLast=now;
+            if(!reducedMotion){
+              flightPlanets.forEach(p=>p.rotation.y+=p.userData.spin*delta*60);
+              if(!flightTurning){
+                flightCamera.position.x+=flightDirection*.17*delta*60;
+                if(flightDirection>0&&flightCamera.position.x>=10){flightCamera.position.x=10;flightTurning=true;}
+                if(flightDirection<0&&flightCamera.position.x<=-10){flightCamera.position.x=-10;flightTurning=true;}
+              }else{
+                const target=flightDirection>0?Math.PI:0;
+                const diff=target-flightCamera.rotation.y;
+                flightCamera.rotation.y+=Math.sign(diff)*Math.min(Math.abs(diff),.045*delta*60);
+                if(Math.abs(diff)<.05){flightCamera.rotation.y=target;flightDirection*=-1;flightTurning=false;}
+              }
+            }
+            if(flightZooming)flightCamera.position.z=Math.max(-3,flightCamera.position.z-.10);
+            else flightCamera.position.z=Math.min(2,flightCamera.position.z+.06);
+            flightRenderer.render(flightScene,flightCamera);
+          }
         }
         renderer.render(scene,camera);
       };
